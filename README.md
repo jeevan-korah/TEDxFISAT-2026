@@ -1,7 +1,7 @@
 
   # TEDxFISAT Landing Page Design
 
-  This is a code bundle for TEDxFISAT Landing Page Design. The original project is available at https://www.figma.com/design/xYYdCqhj0L9rBJlNknG8oR/TEDxFISAT-Landing-Page-Design.
+  This is a code bundle for TEDxFISAT Landing Page Design. 
 
   ## Running the code
 
