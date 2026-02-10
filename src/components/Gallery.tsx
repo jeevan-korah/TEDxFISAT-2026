@@ -1,63 +1,70 @@
 import { motion } from 'motion/react';
 import { ImageWithFallback } from './figma/ImageWithFallback';
 
-export function Gallery() {
-  const images = [
-    {
-      src: 'https://images.unsplash.com/photo-1536925155833-43e9c2b2f499?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxjb25mZXJlbmNlJTIwYXVkaWVuY2UlMjBlbmdhZ2VkfGVufDF8fHx8MTc3MDYyNzc3MHww&ixlib=rb-4.1.0&q=80&w=1080',
-      alt: 'Conference audience',
-    },
-    {
-      src: 'https://images.unsplash.com/photo-1759477274012-263d469f0e16?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxtb2Rlcm4lMjBhdWRpdG9yaXVtJTIwZXZlbnR8ZW58MXx8fHwxNzcwNjI3NzcwfDA&ixlib=rb-4.1.0&q=80&w=1080',
-      alt: 'Modern auditorium',
-    },
-    {
-      src: 'https://images.unsplash.com/photo-1722600857460-50501b69fd5b?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxpbmRpYW4lMjB0ZWNobm9sb2d5JTIwc3BlYWtlciUyMHByb2Zlc3Npb25hbHxlbnwxfHx8fDE3NzA2Mjc3Njl8MA&ixlib=rb-4.1.0&q=80&w=1080',
-      alt: 'Speaker presenting',
-    },
-    {
-      src: 'https://images.unsplash.com/photo-1664273891579-22f28332f3c4?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxjb2xsZWdlJTIwY2FtcHVzJTIwYnVpbGRpbmclMjBtb2Rlcm58ZW58MXx8fHwxNzcwNjI3Nzc1fDA&ixlib=rb-4.1.0&q=80&w=1080',
-      alt: 'Campus view',
-    },
-  ];
+const images = [
+  {
+    src: 'https://images.unsplash.com/photo-1536925155833-43e9c2b2f499?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxjb25mZXJlbmNlJTIwYXVkaWVuY2UlMjBlbmdhZ2VkfGVufDF8fHx8MTc3MDYyNzc3MHww&ixlib=rb-4.1.0&q=80&w=1080',
+    alt: 'Conference audience',
+    span: 'col-span-2 row-span-2',
+  },
+  {
+    src: 'https://images.unsplash.com/photo-1759477274012-263d469f0e16?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxtb2Rlcm4lMjBhdWRpdG9yaXVtJTIwZXZlbnR8ZW58MXx8fHwxNzcwNjI3NzcwfDA&ixlib=rb-4.1.0&q=80&w=1080',
+    alt: 'Modern auditorium',
+    span: 'col-span-1 row-span-1',
+  },
+  {
+    src: 'https://images.unsplash.com/photo-1722600857460-50501b69fd5b?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxpbmRpYW4lMjB0ZWNobm9sb2d5JTIwc3BlYWtlciUyMHByb2Zlc3Npb25hbHxlbnwxfHx8fDE3NzA2Mjc3Njl8MA&ixlib=rb-4.1.0&q=80&w=1080',
+    alt: 'Speaker presenting',
+    span: 'col-span-1 row-span-1',
+  },
+  {
+    src: 'https://images.unsplash.com/photo-1664273891579-22f28332f3c4?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxjb2xsZWdlJTIwY2FtcHVzJTIwYnVpbGRpbmclMjBtb2Rlcm58ZW58MXx8fHwxNzcwNjI3Nzc1fDA&ixlib=rb-4.1.0&q=80&w=1080',
+    alt: 'Campus view',
+    span: 'col-span-2 row-span-1',
+  },
+];
 
+export function Gallery() {
   return (
-    <section className="py-20 md:py-32 bg-gradient-to-br from-[#1a1a1a] via-[#0f0f0f] to-[#1a0505]">
-      <div className="container mx-auto px-4">
+    <section className="py-24 sm:py-32 bg-[#0f0f0f]">
+      <div className="max-w-7xl mx-auto px-5 sm:px-8">
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
+          initial={{ opacity: 0, y: 16 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.6 }}
-          className="text-center mb-16"
+          viewport={{ once: true, margin: "-80px" }}
+          transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
+          className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4 mb-10 sm:mb-14"
         >
-          <div className="inline-block mb-4">
-            <span className="text-[#FF2B06] uppercase tracking-wider font-bold">Gallery</span>
+          <div>
+            <span className="text-xs tracking-[0.15em] uppercase text-[#FF2B06] mb-3 block">
+              Gallery
+            </span>
+            <h2 className="text-3xl sm:text-4xl lg:text-5xl text-white font-bold">
+              Moments That Inspire
+            </h2>
           </div>
-          <h2 className="text-4xl md:text-6xl mb-6 text-white font-bold">
-            Moments That Inspire
-          </h2>
-          <p className="text-lg md:text-xl text-white/70 max-w-3xl mx-auto font-light">
-            Glimpses from past events and our vibrant community
+          <p className="text-sm text-white/35 max-w-xs">
+            Glimpses from past events and our vibrant community.
           </p>
         </motion.div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          {images.map((image, index) => (
+        {/* Asymmetric grid */}
+        <div className="grid grid-cols-2 sm:grid-cols-4 auto-rows-[180px] sm:auto-rows-[220px] lg:auto-rows-[260px] gap-2 sm:gap-3">
+          {images.map((img, i) => (
             <motion.div
-              key={index}
-              initial={{ opacity: 0, scale: 0.95 }}
+              key={i}
+              initial={{ opacity: 0, scale: 0.96 }}
               whileInView={{ opacity: 1, scale: 1 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.6, delay: index * 0.1 }}
-              className="relative overflow-hidden rounded-2xl aspect-video group cursor-pointer"
+              viewport={{ once: true, margin: "-40px" }}
+              transition={{ duration: 0.6, delay: i * 0.08 }}
+              className={`${img.span} relative overflow-hidden rounded-lg sm:rounded-xl group cursor-pointer`}
             >
               <ImageWithFallback
-                src={image.src}
-                alt={image.alt}
-                className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
+                src={img.src}
+                alt={img.alt}
+                className="w-full h-full object-cover transition-transform duration-700 ease-out will-change-transform group-hover:scale-105"
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
+              <div className="absolute inset-0 bg-black/0 group-hover:bg-black/20 transition-colors duration-300" />
             </motion.div>
           ))}
         </div>

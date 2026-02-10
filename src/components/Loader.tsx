@@ -10,67 +10,42 @@ export function Loader({ onComplete }: { onComplete: () => void }) {
       setProgress((prev) => {
         if (prev >= 100) {
           clearInterval(interval);
-          setTimeout(onComplete, 500);
+          setTimeout(onComplete, 400);
           return 100;
         }
-        return prev + 2;
+        return prev + 3;
       });
-    }, 30);
+    }, 25);
 
     return () => clearInterval(interval);
   }, [onComplete]);
 
   return (
     <motion.div
-      className="fixed inset-0 bg-gradient-to-br from-black via-[#0a0a0a] to-[#1a0505] z-50 flex items-center justify-center"
+      className="fixed inset-0 bg-black z-50 flex items-center justify-center"
       initial={{ opacity: 1 }}
       animate={{ opacity: progress >= 100 ? 0 : 1 }}
-      transition={{ duration: 0.5 }}
+      transition={{ duration: 0.4, ease: "easeOut" }}
     >
-      <div className="text-center">
-        <motion.div
-          initial={{ scale: 0.8, opacity: 0 }}
-          animate={{ scale: 1, opacity: 1 }}
+      <div className="flex flex-col items-center">
+        <motion.img
+          src={logo}
+          alt="TEDxFISAT"
+          className="h-10 sm:h-14 w-auto mb-8"
+          initial={{ opacity: 0, y: 8 }}
+          animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.5 }}
-          className="mb-8"
-        >
-          <div className="relative">
-            <motion.div
-              className="text-[80px] tracking-[-0.05em] font-bold"
-              animate={{
-                opacity: [1, 0.5, 1],
-              }}
-              transition={{
-                duration: 2,
-                repeat: Infinity,
-                ease: "easeInOut"
-              }}
-            >
-              {/* <span className="text-white">TED</span>
-              <span className="text-[#FF2B06]">x</span>
-              <span className="text-white">FISAT</span> */}
-               <img
-                        src={logo}
-                        alt="TEDx College Logo"
-                        className="h-20 w-auto"
-                      />
-            </motion.div>
-            <motion.div
-              className="absolute -bottom-2 left-0 right-0 h-1 bg-[#FF2B06]"
-              initial={{ width: 0 }}
-              animate={{ width: `${progress}%` }}
-              transition={{ duration: 0.1 }}
-            />
-          </div>
-        </motion.div>
-        <motion.div
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ delay: 0.3 }}
-          className="text-white/60 font-light"
-        >
-          Ideas Worth Spreading
-        </motion.div>
+        />
+
+        {/* Minimal progress bar */}
+        <div className="w-32 h-[2px] bg-white/10 rounded-full overflow-hidden">
+          <motion.div
+            className="h-full bg-[#FF2B06] rounded-full"
+            initial={{ width: 0 }}
+            animate={{ width: `${progress}%` }}
+            transition={{ duration: 0.08, ease: "linear" }}
+          />
+        </div>
       </div>
     </motion.div>
   );
