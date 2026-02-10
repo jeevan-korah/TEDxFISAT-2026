@@ -21,7 +21,7 @@ export default function App() {
       </AnimatePresence>
 
       <div className={`min-h-screen bg-black ${isLoading ? 'overflow-hidden h-screen' : ''}`}>
-        <Header />
+        {!isLoading && <Header />}
         <main>
           <Hero />
           <About />
