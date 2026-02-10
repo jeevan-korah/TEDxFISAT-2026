@@ -1,148 +1,93 @@
 import { motion } from 'motion/react';
-import { Clock, Coffee, Mic, Users } from 'lucide-react';
+import { Coffee, Mic, Users } from 'lucide-react';
+
+const schedule = [
+  { time: '09:00', title: 'Registration & Welcome Coffee', desc: 'Check-in and networking', icon: Coffee, type: 'break' as const },
+  { time: '10:00', title: 'Opening Ceremony', desc: 'Welcome address', icon: Mic, type: 'talk' as const },
+  { time: '10:30', title: 'Session 1 — Technology & Innovation', desc: 'Dr. Priya Menon  ·  Arjun Krishnan', icon: Mic, type: 'talk' as const },
+  { time: '12:00', title: 'Lunch Break', desc: 'Complimentary lunch & networking', icon: Coffee, type: 'break' as const },
+  { time: '13:30', title: 'Session 2 — Art & Culture', desc: 'Maya Sharma  ·  Creative Expression Panel', icon: Mic, type: 'talk' as const },
+  { time: '15:00', title: 'Refreshment Break', desc: 'Coffee and snacks', icon: Coffee, type: 'break' as const },
+  { time: '15:30', title: 'Session 3 — Sustainability & Future', desc: 'Raj Patel  ·  Environmental Innovation', icon: Mic, type: 'talk' as const },
+  { time: '17:00', title: 'Networking Session', desc: 'Connect with speakers & attendees', icon: Users, type: 'break' as const },
+  { time: '18:00', title: 'Closing Remarks', desc: 'Event wrap-up', icon: Mic, type: 'talk' as const },
+];
 
 export function Schedule() {
-  const scheduleItems = [
-    {
-      time: '09:00 AM',
-      title: 'Registration & Welcome Coffee',
-      description: 'Check-in and networking with fellow attendees',
-      icon: Coffee,
-      type: 'break',
-    },
-    {
-      time: '10:00 AM',
-      title: 'Opening Ceremony',
-      description: 'Welcome address and introduction to TEDxFISAT',
-      icon: Mic,
-      type: 'session',
-    },
-    {
-      time: '10:30 AM',
-      title: 'Session 1: Technology & Innovation',
-      description: 'Dr. Priya Menon • Arjun Krishnan',
-      icon: Mic,
-      type: 'session',
-    },
-    {
-      time: '12:00 PM',
-      title: 'Lunch Break',
-      description: 'Complimentary lunch and networking',
-      icon: Coffee,
-      type: 'break',
-    },
-    {
-      time: '01:30 PM',
-      title: 'Session 2: Art & Culture',
-      description: 'Maya Sharma • Creative Expression Panel',
-      icon: Mic,
-      type: 'session',
-    },
-    {
-      time: '03:00 PM',
-      title: 'Refreshment Break',
-      description: 'Coffee and snacks',
-      icon: Coffee,
-      type: 'break',
-    },
-    {
-      time: '03:30 PM',
-      title: 'Session 3: Sustainability & Future',
-      description: 'Raj Patel • Environmental Innovation',
-      icon: Mic,
-      type: 'session',
-    },
-    {
-      time: '05:00 PM',
-      title: 'Networking Session',
-      description: 'Connect with speakers and attendees',
-      icon: Users,
-      type: 'break',
-    },
-    {
-      time: '06:00 PM',
-      title: 'Closing Remarks',
-      description: 'Event wrap-up and thank you',
-      icon: Mic,
-      type: 'session',
-    },
-  ];
-
   return (
-    <section id="schedule" className="py-20 md:py-32 bg-gradient-to-br from-black via-[#0a0a0a] to-[#1a0505] text-white">
-      <div className="container mx-auto px-4">
+    <section id="schedule" className="py-24 sm:py-32 bg-black text-white">
+      <div className="max-w-7xl mx-auto px-5 sm:px-8">
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
+          initial={{ opacity: 0, y: 16 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.6 }}
-          className="text-center mb-16"
+          viewport={{ once: true, margin: "-80px" }}
+          transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
+          className="max-w-2xl mb-14 sm:mb-20"
         >
-          <div className="inline-block mb-4">
-            <span className="text-[#FF2B06] uppercase tracking-wider font-bold">Event Schedule</span>
-          </div>
-          <h2 className="text-4xl md:text-6xl mb-6 font-bold">
+          <span className="text-xs tracking-[0.15em] uppercase text-[#FF2B06] mb-3 block">
+            Schedule
+          </span>
+          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold mb-4">
             A Day Of Ideas
           </h2>
-          <p className="text-lg md:text-xl text-white/70 max-w-3xl mx-auto font-light">
-            Experience a carefully curated journey through innovation, creativity, and inspiration
+          <p className="text-base sm:text-lg text-white/40">
+            A curated journey through innovation, creativity, and inspiration.
           </p>
         </motion.div>
 
-        <div className="max-w-4xl mx-auto">
-          <div className="relative">
-            {/* Timeline line */}
-            <div className="absolute left-8 md:left-12 top-0 bottom-0 w-0.5 bg-white/20" />
+        <div className="max-w-3xl">
+          {schedule.map((item, i) => (
+            <motion.div
+              key={i}
+              initial={{ opacity: 0, x: -12 }}
+              whileInView={{ opacity: 1, x: 0 }}
+              viewport={{ once: true, margin: "-40px" }}
+              transition={{ duration: 0.4, delay: i * 0.04 }}
+              className="group relative flex gap-4 sm:gap-6"
+            >
+              {/* Timeline spine */}
+              <div className="flex flex-col items-center pt-1">
+                <div
+                  className={`w-2.5 h-2.5 rounded-full shrink-0 ${
+                    item.type === 'talk' ? 'bg-[#FF2B06]' : 'bg-white/20'
+                  }`}
+                />
+                {i < schedule.length - 1 && (
+                  <div className="w-px flex-1 bg-white/[0.06] my-1" />
+                )}
+              </div>
 
-            {scheduleItems.map((item, index) => (
-              <motion.div
-                key={index}
-                initial={{ opacity: 0, x: -20 }}
-                whileInView={{ opacity: 1, x: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.6, delay: index * 0.05 }}
-                className="relative mb-8 last:mb-0"
-              >
-                <div className="flex gap-6 md:gap-8">
-                  {/* Time indicator */}
-                  <div className="flex-shrink-0">
-                    <div
-                      className={`w-16 h-16 md:w-24 md:h-24 rounded-full flex items-center justify-center relative z-10 ${
-                        item.type === 'session'
-                          ? 'bg-[#FF2B06]'
-                          : 'bg-white/10 backdrop-blur-sm'
-                      }`}
-                    >
-                      <item.icon className="w-6 h-6 md:w-8 md:h-8 text-white" />
-                    </div>
-                  </div>
-
-                  {/* Content */}
-                  <div className="flex-1 pb-8">
-                    <div className="flex items-center gap-3 mb-2">
-                      <Clock className="w-4 h-4 text-[#FF2B06]" />
-                      <span className="text-[#FF2B06] font-bold">{item.time}</span>
-                    </div>
-                    <h3 className="text-xl md:text-2xl mb-2 font-bold">{item.title}</h3>
-                    <p className="text-white/70 font-light">{item.description}</p>
-                  </div>
+              {/* Content */}
+              <div className={`flex-1 pb-8 sm:pb-10 ${i === schedule.length - 1 ? 'pb-0' : ''}`}>
+                <div className="flex items-baseline gap-3 mb-1">
+                  <span className="text-xs sm:text-sm font-mono text-white/30 tabular-nums w-12 shrink-0">
+                    {item.time}
+                  </span>
+                  <h3
+                    className={`text-sm sm:text-base font-medium ${
+                      item.type === 'talk' ? 'text-white' : 'text-white/50'
+                    }`}
+                  >
+                    {item.title}
+                  </h3>
                 </div>
-              </motion.div>
-            ))}
-          </div>
+                <p className="text-xs sm:text-sm text-white/30 ml-[3.75rem]">
+                  {item.desc}
+                </p>
+              </div>
+            </motion.div>
+          ))}
         </div>
 
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
+        <motion.p
+          initial={{ opacity: 0 }}
+          whileInView={{ opacity: 1 }}
           viewport={{ once: true }}
-          transition={{ duration: 0.6 }}
-          className="mt-16 text-center"
+          transition={{ duration: 0.5, delay: 0.2 }}
+          className="text-xs text-white/20 mt-12"
         >
-          <p className="text-white/60 font-light">
-            *Schedule subject to change. All times are in IST.
-          </p>
-        </motion.div>
+          Schedule subject to change. All times IST.
+        </motion.p>
       </div>
     </section>
   );

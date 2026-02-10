@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { AnimatePresence } from 'motion/react';
 import { Loader } from './components/Loader';
 import { Header } from './components/Header';
 import { Hero } from './components/Hero';
@@ -15,17 +16,21 @@ export default function App() {
 
   return (
     <>
-      {isLoading && <Loader onComplete={() => setIsLoading(false)} />}
-      
-      <div className="min-h-screen">
-        <Header />
-        <Hero />
-        <About />
-        <Speakers />
-        <Schedule />
-        <Venue />
-        <Gallery />
-        <Register />
+      <AnimatePresence>
+        {isLoading && <Loader onComplete={() => setIsLoading(false)} />}
+      </AnimatePresence>
+
+      <div className={`min-h-screen bg-black ${isLoading ? 'overflow-hidden h-screen' : ''}`}>
+        {!isLoading && <Header />}
+        <main>
+          <Hero />
+          <About />
+          <Speakers />
+          <Schedule />
+          <Venue />
+          <Gallery />
+          <Register />
+        </main>
         <Footer />
       </div>
     </>

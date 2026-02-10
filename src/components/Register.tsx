@@ -1,197 +1,166 @@
 import { motion } from 'motion/react';
-import { Button } from './ui/button';
-import { Input } from './ui/input';
 import { Check } from 'lucide-react';
 import { useState } from 'react';
 
+const tickets = [
+  {
+    id: 'student',
+    name: 'Student',
+    price: '₹299',
+    popular: true,
+    features: ['Full day access', 'All sessions', 'Lunch & refreshments', 'Digital certificate'],
+  },
+  {
+    id: 'general',
+    name: 'General',
+    price: '₹499',
+    features: ['Full day access', 'All sessions', 'Lunch & refreshments', 'Networking', 'Event swag bag'],
+  },
+  {
+    id: 'vip',
+    name: 'VIP',
+    price: '₹999',
+    features: ['Premium seating', 'All sessions', 'VIP lunch', 'Speaker meet & greet', 'Exclusive swag', 'Priority networking'],
+  },
+];
+
 export function Register() {
-  const [formData, setFormData] = useState({
-    name: '',
-    email: '',
-    phone: '',
-    ticketType: 'general',
-  });
+  const [selected, setSelected] = useState('student');
+  const [formData, setFormData] = useState({ name: '', email: '', phone: '' });
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    // Handle form submission
-    alert('Thank you for registering! You will receive a confirmation email shortly.');
+    alert('Thank you for registering! Confirmation will be sent to your email.');
   };
 
-  const ticketTypes = [
-    {
-      id: 'general',
-      name: 'General Admission',
-      price: '₹499',
-      features: [
-        'Full day access',
-        'All speaker sessions',
-        'Lunch & refreshments',
-        'Networking opportunities',
-        'Event swag bag',
-      ],
-    },
-    {
-      id: 'student',
-      name: 'Student Pass',
-      price: '₹299',
-      features: [
-        'Full day access',
-        'All speaker sessions',
-        'Lunch & refreshments',
-        'Student networking',
-        'Digital certificate',
-      ],
-      popular: true,
-    },
-    {
-      id: 'vip',
-      name: 'VIP Experience',
-      price: '₹999',
-      features: [
-        'Premium seating',
-        'All speaker sessions',
-        'VIP lunch & refreshments',
-        'Speaker meet & greet',
-        'Exclusive event swag',
-        'Priority networking',
-      ],
-    },
-  ];
-
   return (
-    <section id="register" className="py-20 md:py-32 bg-gradient-to-br from-black via-[#0a0a0a] to-[#1a0505]">
-      <div className="container mx-auto px-4">
+    <section id="register" className="py-24 sm:py-32 bg-black">
+      <div className="max-w-7xl mx-auto px-5 sm:px-8">
+        {/* Header */}
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
+          initial={{ opacity: 0, y: 16 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.6 }}
-          className="text-center mb-16"
+          viewport={{ once: true, margin: "-80px" }}
+          transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
+          className="text-center mb-14 sm:mb-20"
         >
-          <div className="inline-block mb-4">
-            <span className="text-[#FF2B06] uppercase tracking-wider font-bold">Registration</span>
-          </div>
-          <h2 className="text-4xl md:text-6xl mb-6 text-white font-bold">
+          <span className="text-xs tracking-[0.15em] uppercase text-[#FF2B06] mb-3 block">
+            Registration
+          </span>
+          <h2 className="text-3xl sm:text-4xl lg:text-5xl text-white font-bold mb-4">
             Secure Your Spot
           </h2>
-          <p className="text-lg md:text-xl text-white/70 max-w-3xl mx-auto font-light">
-            Limited seats available. Book your ticket now and be part of this transformative experience
+          <p className="text-base sm:text-lg text-white/40 max-w-md mx-auto">
+            Limited seats. Book now and be part of this experience.
           </p>
         </motion.div>
 
-        <div className="grid lg:grid-cols-3 gap-8 mb-16">
-          {ticketTypes.map((ticket, index) => (
-            <motion.div
-              key={ticket.id}
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.6, delay: index * 0.1 }}
-              className={`relative rounded-2xl p-8 ${
-                ticket.popular
-                  ? 'bg-gradient-to-br from-[#1a0505] via-black to-[#0a0a0a] text-white ring-4 ring-[#FF2B06]'
-                  : 'bg-white/5 backdrop-blur-sm text-white'
-              }`}
-            >
-              {ticket.popular && (
-                <div className="absolute -top-4 left-1/2 -translate-x-1/2">
-                  <span className="bg-[#FF2B06] text-white px-4 py-1 rounded-full text-sm font-bold">
-                    Most Popular
-                  </span>
-                </div>
-              )}
-              <div className="text-center mb-6">
-                <h3 className="text-2xl mb-2 font-bold">{ticket.name}</h3>
-                <div className="text-4xl mb-4 font-bold">
-                  <span className="text-[#FF2B06]">
-                    {ticket.price}
-                  </span>
-                </div>
-              </div>
-              <ul className="space-y-3 mb-8">
-                {ticket.features.map((feature, i) => (
-                  <li key={i} className="flex items-start gap-3">
-                    <Check
-                      className="w-5 h-5 flex-shrink-0 mt-0.5 text-[#FF2B06]"
-                    />
-                    <span className="text-white/90 font-light">
-                      {feature}
-                    </span>
-                  </li>
-                ))}
-              </ul>
-              <Button
-                onClick={() => setFormData({ ...formData, ticketType: ticket.id })}
-                className={`w-full font-bold ${
-                  ticket.popular
-                    ? 'bg-[#FF2B06] hover:bg-[#E02505] text-white'
-                    : 'bg-white/10 hover:bg-white/20 text-white border border-white/20'
+        {/* Ticket cards */}
+        <div className="grid sm:grid-cols-3 gap-3 sm:gap-4 mb-16 sm:mb-20 max-w-3xl mx-auto">
+          {tickets.map((t, i) => {
+            const isActive = selected === t.id;
+            return (
+              <motion.button
+                key={t.id}
+                type="button"
+                onClick={() => setSelected(t.id)}
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, margin: "-60px" }}
+                transition={{ duration: 0.5, delay: i * 0.08 }}
+                className={`relative text-left rounded-xl p-5 sm:p-6 border transition-all duration-300 cursor-pointer ${
+                  isActive
+                    ? 'border-[#FF2B06]/60 bg-[#FF2B06]/6'
+                    : 'border-white/[0.06] bg-white/[0.02] hover:border-white/[0.12]'
                 }`}
               >
-                Select Ticket
-              </Button>
-            </motion.div>
-          ))}
+                {t.popular && (
+                  <span className="absolute -top-2.5 right-4 text-[10px] tracking-wider uppercase bg-[#FF2B06] text-white px-2.5 py-0.5 rounded-full font-medium">
+                    Popular
+                  </span>
+                )}
+                <div className="mb-4">
+                  <h3 className="text-sm text-white/60 font-medium mb-1">{t.name}</h3>
+                  <span className="text-2xl sm:text-3xl font-bold text-white tabular-nums">{t.price}</span>
+                </div>
+                <ul className="space-y-2">
+                  {t.features.map((f, j) => (
+                    <li key={j} className="flex items-start gap-2 text-xs sm:text-sm text-white/40">
+                      <Check className="w-3.5 h-3.5 text-[#FF2B06] mt-0.5 shrink-0" />
+                      {f}
+                    </li>
+                  ))}
+                </ul>
+                {/* Selection indicator */}
+                <div
+                  className={`absolute top-5 right-5 w-4 h-4 rounded-full border-2 transition-all duration-200 flex items-center justify-center ${
+                    isActive ? 'border-[#FF2B06] bg-[#FF2B06]' : 'border-white/20'
+                  }`}
+                >
+                  {isActive && <div className="w-1.5 h-1.5 bg-white rounded-full" />}
+                </div>
+              </motion.button>
+            );
+          })}
         </div>
 
+        {/* Registration form */}
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
+          initial={{ opacity: 0, y: 16 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
+          viewport={{ once: true, margin: "-60px" }}
           transition={{ duration: 0.6 }}
-          className="max-w-2xl mx-auto bg-white/5 backdrop-blur-sm rounded-2xl p-8"
+          className="max-w-md mx-auto"
         >
-          <h3 className="text-2xl mb-6 text-center text-white font-bold">Complete Your Registration</h3>
-          <form onSubmit={handleSubmit} className="space-y-6">
+          <form onSubmit={handleSubmit} className="space-y-4">
             <div>
-              <label htmlFor="name" className="block mb-2 text-white font-bold">
+              <label htmlFor="name" className="block text-xs text-white/40 mb-1.5 uppercase tracking-wider">
                 Full Name
               </label>
-              <Input
+              <input
                 id="name"
                 type="text"
                 required
                 value={formData.name}
                 onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                placeholder="Enter your full name"
-                className="bg-white/10 border-white/20 text-white placeholder:text-white/40"
+                placeholder="John Doe"
+                className="w-full px-4 py-3 bg-white/[0.04] border border-white/[0.08] rounded-lg text-white text-sm placeholder:text-white/20 focus:outline-none focus:border-[#FF2B06]/50 focus:ring-1 focus:ring-[#FF2B06]/20 transition-all duration-200"
               />
             </div>
             <div>
-              <label htmlFor="email" className="block mb-2 text-white font-bold">
-                Email Address
+              <label htmlFor="email" className="block text-xs text-white/40 mb-1.5 uppercase tracking-wider">
+                Email
               </label>
-              <Input
+              <input
                 id="email"
                 type="email"
                 required
                 value={formData.email}
                 onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                placeholder="your.email@example.com"
-                className="bg-white/10 border-white/20 text-white placeholder:text-white/40"
+                placeholder="you@example.com"
+                className="w-full px-4 py-3 bg-white/[0.04] border border-white/[0.08] rounded-lg text-white text-sm placeholder:text-white/20 focus:outline-none focus:border-[#FF2B06]/50 focus:ring-1 focus:ring-[#FF2B06]/20 transition-all duration-200"
               />
             </div>
             <div>
-              <label htmlFor="phone" className="block mb-2 text-white font-bold">
-                Phone Number
+              <label htmlFor="phone" className="block text-xs text-white/40 mb-1.5 uppercase tracking-wider">
+                Phone
               </label>
-              <Input
+              <input
                 id="phone"
                 type="tel"
                 required
                 value={formData.phone}
                 onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
                 placeholder="+91 XXXXXXXXXX"
-                className="bg-white/10 border-white/20 text-white placeholder:text-white/40"
+                className="w-full px-4 py-3 bg-white/[0.04] border border-white/[0.08] rounded-lg text-white text-sm placeholder:text-white/20 focus:outline-none focus:border-[#FF2B06]/50 focus:ring-1 focus:ring-[#FF2B06]/20 transition-all duration-200"
               />
             </div>
-            <Button
+            <button
               type="submit"
-              className="w-full bg-[#FF2B06] hover:bg-[#E02505] text-white py-6 font-bold"
+              className="w-full py-3.5 bg-[#FF2B06] hover:bg-[#e02505] text-white text-sm font-medium rounded-lg active:scale-[0.98] transition-all duration-200 mt-2"
             >
-              Complete Registration
-            </Button>
+              Complete Registration — {tickets.find((t) => t.id === selected)?.price}
+            </button>
           </form>
         </motion.div>
       </div>
