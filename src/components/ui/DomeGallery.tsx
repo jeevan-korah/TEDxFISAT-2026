@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useCallback } from "react";
 import { useGesture } from "@use-gesture/react";
-import logo from "../../../public/abhijay.jpg";
+import logo from "../../../public/abhijay.webp";
 
 type ImageItem = string | { src: string; alt?: string };
 

@@ -1,7 +1,7 @@
 import { motion } from "motion/react";
 import { ImageWithFallback } from "./figma/ImageWithFallback";
 import { Linkedin, Twitter } from "lucide-react";
-import speakersimg from "../../public/speakers.png";
+import speakersimg from "../../public/speakers.webp";
 const speakers = [
   {
     name: "Dr. Priya Menon",

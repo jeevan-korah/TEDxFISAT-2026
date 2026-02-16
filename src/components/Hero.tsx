@@ -22,7 +22,7 @@ export function Hero() {
     <section
       ref={ref}
       className="bg-cover bg-center relative min-h-svh flex items-center justify-center overflow-hidden bg-black"
-      style={{ backgroundImage: "url('/tedxbg.jpg')" }}
+      style={{ backgroundImage: "url('/tedxbg.webp')" }}
     >
       {/* Layered background — subtle, not screaming */}
       <motion.div

@@ -64,7 +64,7 @@ export function Header() {
               ))}
               <button
                 onClick={() => scrollTo("register")}
-                className="ml-3 px-5 py-2 text-sm bg-[#ed0028] hover:bg-[#b70120] text-white rounded-lg transition-colors duration-200 font-medium"
+                className="ml-3 px-5 py-2 text-sm bg-[#ed0028] hover:bg-[#e02505] text-white rounded-lg transition-colors duration-200 font-medium"
               >
                 Get Tickets
               </button>
@@ -135,7 +135,7 @@ export function Header() {
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, y: 10 }}
                 transition={{ delay: navLinks.length * 0.06, duration: 0.3 }}
-                className="mt-4 px-8 py-3 bg-[#ed0028]] hover:bg-[#e02505] text-white rounded-xl text-lg font-medium transition-colors duration-200"
+                className="mt-4 px-8 py-3 bg-[#ed0028] hover:bg-[#e02505] text-white rounded-xl text-lg font-medium transition-colors duration-200"
               >
                 Get Tickets
               </motion.button>
