@@ -32,7 +32,9 @@ export function Footer() {
 
           {/* Quick links */}
           <div>
-            <h4 className="text-xs uppercase tracking-wider text-white/50 mb-4">Navigate</h4>
+            <h4 className="text-xs uppercase tracking-wider text-white/50 mb-4">
+              Navigate
+            </h4>
             <ul className="space-y-2.5">
               {links.map((l) => (
                 <li key={l.label}>
@@ -49,7 +51,9 @@ export function Footer() {
 
           {/* Contact */}
           <div>
-            <h4 className="text-xs uppercase tracking-wider text-white/50 mb-4">Contact</h4>
+            <h4 className="text-xs uppercase tracking-wider text-white/50 mb-4">
+              Contact
+            </h4>
             <a
               href="mailto:info@tedxfisat.com"
               className="flex items-center gap-2 text-sm text-white/40 hover:text-white transition-colors duration-200 mb-3"
@@ -58,14 +62,17 @@ export function Footer() {
               info@tedxfisat.com
             </a>
             <p className="text-sm text-white/30 leading-relaxed">
-              FISAT Campus, Angamaly<br />
+              FISAT Campus, Angamaly
+              <br />
               Kerala 683577
             </p>
           </div>
 
           {/* Social */}
           <div>
-            <h4 className="text-xs uppercase tracking-wider text-white/50 mb-4">Follow Us</h4>
+            <h4 className="text-xs uppercase tracking-wider text-white/50 mb-4">
+              Follow Us
+            </h4>
             <div className="flex gap-2">
               {socials.map((s) => (
                 <a
@@ -87,10 +94,16 @@ export function Footer() {
             © 2026 TEDxFISAT. Operated under license from TED.
           </p>
           <div className="flex gap-5 text-xs">
-            <a href="#" className="text-white/25 hover:text-white/50 transition-colors duration-200">
+            <a
+              href="#"
+              className="text-white/25 hover:text-white/50 transition-colors duration-200"
+            >
               Privacy
             </a>
-            <a href="#" className="text-white/25 hover:text-white/50 transition-colors duration-200">
+            <a
+              href="#"
+              className="text-white/25 hover:text-white/50 transition-colors duration-200"
+            >
               Terms
             </a>
           </div>
