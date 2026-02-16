@@ -2,6 +2,7 @@ import { motion, useScroll, useTransform } from "motion/react";
 import { Calendar, MapPin, ArrowDown } from "lucide-react";
 import { useRef } from "react";
 import logo from "../../public/logo-white.png";
+import ButtonWithIconDemo from "./ui/ButtonWithIcon";
 
 export function Hero() {
   const ref = useRef<HTMLElement>(null);
@@ -14,14 +15,20 @@ export function Hero() {
   const textY = useTransform(scrollYProgress, [0, 0.5], [0, -60]);
 
   return (
+    // <section
+    //   ref={ref}
+    //   className="relative min-h-svh flex items-center justify-center overflow-hidden bg-black"
+    // >
     <section
       ref={ref}
-      className="relative min-h-svh flex items-center justify-center overflow-hidden bg-black"
+      className="bg-cover bg-center relative min-h-svh flex items-center justify-center overflow-hidden bg-black"
+      style={{ backgroundImage: "url('/tedxbg.jpg')" }}
     >
       {/* Layered background — subtle, not screaming */}
       <motion.div
         style={{ y: bgY }}
-        className="absolute inset-0 bg-linear-to-b from-black via-[#0a0a0a] to-black"
+        className="absolute inset-0 bg-linear-to-b from-black/70 via-[#0a0a0a] to-black/50"
+        // className="absolute inset-0 "
       />
       <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(255,43,6,0.08)_0%,transparent_70%)]" />
 
@@ -63,8 +70,9 @@ export function Hero() {
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8, delay: 0.2, ease: [0.22, 1, 0.36, 1] }}
         >
-          <span className="font-bold">Beyond</span>{" "}
-          <span className="font-light italic text-white/80">Boundaries</span>
+          <span className="font-bold">Paradox</span>{" "}
+          <span className="font-light">of</span>{" "}
+          <span className="font-light italic text-white/80">Choices</span>
         </motion.h1>
 
         <motion.p
@@ -85,18 +93,18 @@ export function Hero() {
           transition={{ duration: 0.6, delay: 0.55 }}
         >
           <span className="flex items-center gap-2">
-            <Calendar className="w-4 h-4 text-[#FF2B06]" />
+            <Calendar className="w-4 h-4 text-[#ed0028]" />
             March 15, 2026
           </span>
           <span className="hidden sm:inline text-white/20">|</span>
           <span className="flex items-center gap-2">
-            <MapPin className="w-4 h-4 text-[#FF2B06]" />
+            <MapPin className="w-4 h-4 text-[#ed0028]" />
             FISAT Auditorium, Angamaly
           </span>
         </motion.div>
 
         {/* CTA */}
-        <motion.div
+        {/* <motion.div
           initial={{ opacity: 0, y: 12 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6, delay: 0.7 }}
@@ -107,7 +115,8 @@ export function Hero() {
           >
             Register Now
           </a>
-        </motion.div>
+        </motion.div> */}
+        <ButtonWithIconDemo />
       </motion.div>
 
       {/* Scroll hint */}

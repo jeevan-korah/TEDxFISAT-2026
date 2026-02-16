@@ -1,15 +1,15 @@
-import { useState } from 'react';
-import { AnimatePresence } from 'motion/react';
-import { Loader } from './components/Loader';
-import { Header } from './components/Header';
-import { Hero } from './components/Hero';
-import { About } from './components/About';
-import { Speakers } from './components/Speakers';
-import { Schedule } from './components/Schedule';
-import { Venue } from './components/Venue';
-import { Gallery } from './components/Gallery';
-import { Register } from './components/Register';
-import { Footer } from './components/Footer';
+import { useState } from "react";
+import { AnimatePresence } from "motion/react";
+import { Loader } from "./components/Loader";
+import { Header } from "./components/Header";
+import { Hero } from "./components/Hero";
+import { About } from "./components/About";
+import { Speakers } from "./components/Speakers";
+import { Schedule } from "./components/Schedule";
+import { Venue } from "./components/Venue";
+import { Gallery } from "./components/Gallery";
+import { Register } from "./components/Register";
+import { Footer } from "./components/Footer";
 
 export default function App() {
   const [isLoading, setIsLoading] = useState(true);
@@ -20,7 +20,9 @@ export default function App() {
         {isLoading && <Loader onComplete={() => setIsLoading(false)} />}
       </AnimatePresence>
 
-      <div className={`min-h-screen bg-black ${isLoading ? 'overflow-hidden h-screen' : ''}`}>
+      <div
+        className={`min-h-screen bg-black ${isLoading ? "overflow-hidden h-screen" : ""}`}
+      >
         {!isLoading && <Header />}
         <main>
           <Hero />
