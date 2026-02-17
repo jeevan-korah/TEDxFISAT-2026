@@ -10,6 +10,7 @@ import { Venue } from "./components/Venue";
 import { Gallery } from "./components/Gallery";
 import { Register } from "./components/Register";
 import { Footer } from "./components/Footer";
+import { SpeakerShowcase } from "./components/SpeakerShowcase";
 
 export default function App() {
   const [isLoading, setIsLoading] = useState(true);
@@ -34,6 +35,7 @@ export default function App() {
           <Hero />
           <About />
           <Speakers />
+          <SpeakerShowcase />
           <Schedule />
           <Venue />
           <Gallery />

@@ -227,7 +227,7 @@ export function Hero() {
 
         <h1
           ref={headlineRef}
-          className="text-[clamp(2rem,7vw,5rem)] leading-[1.05] tracking-tight text-white mb-6"
+          className="text-[clamp(2rem,10vw,5rem)] leading-[1.05] tracking-tight text-white mb-6"
         >
           <span className="font-bold">Paradox</span>{" "}
           <span className="font-light">of</span>{" "}
