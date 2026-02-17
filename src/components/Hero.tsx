@@ -1,38 +1,171 @@
-import { motion, useScroll, useTransform } from "motion/react";
+import { useEffect, useRef } from "react";
 import { Calendar, MapPin, ArrowDown } from "lucide-react";
-import { useRef } from "react";
-import logo from "../../public/logo-white.png";
+import { gsap } from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
 import ButtonWithIconDemo from "./ui/ButtonWithIcon";
+import logo from "../../public/logo-white.png";
+
+gsap.registerPlugin(ScrollTrigger);
 
 export function Hero() {
-  const ref = useRef<HTMLElement>(null);
-  const { scrollYProgress } = useScroll({
-    target: ref,
-    offset: ["start start", "end start"],
-  });
-  const bgY = useTransform(scrollYProgress, [0, 1], ["0%", "60%"]);
-  const textOpacity = useTransform(scrollYProgress, [0, 0.5], [1, 0]);
-  const textY = useTransform(scrollYProgress, [0, 0.5], [0, -60]);
+  const sectionRef = useRef<HTMLElement>(null);
+
+  // The large "splash" logo rendered in fixed position
+  const splashLogoRef = useRef<HTMLImageElement>(null);
+
+  // The natural logo slot inside the hero content (invisible anchor)
+  const logoAnchorRef = useRef<HTMLImageElement>(null);
+
+  // Content elements
+  const taglineRef = useRef<HTMLParagraphElement>(null);
+  const headlineRef = useRef<HTMLHeadingElement>(null);
+  const descRef = useRef<HTMLParagraphElement>(null);
+  const metaRef = useRef<HTMLDivElement>(null);
+  const ctaRef = useRef<HTMLDivElement>(null);
+  const scrollHintRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const header = document.querySelector("header") as HTMLElement | null;
+
+    const ctx = gsap.context(() => {
+      const splash = splashLogoRef.current;
+      const anchor = logoAnchorRef.current;
+      const section = sectionRef.current;
+
+      if (!splash || !anchor || !section) return;
+
+      // ── Initial states ─────────────────────────────────────────────────────
+
+      // Header: hidden
+      if (header) {
+        gsap.set(header, { opacity: 0, y: -16, pointerEvents: "none" });
+      }
+
+      // Content items: hidden
+      gsap.set(
+        [
+          taglineRef.current,
+          headlineRef.current,
+          descRef.current,
+          metaRef.current,
+          ctaRef.current,
+        ],
+        { opacity: 0, y: 28 },
+      );
+
+      // Anchor logo: always invisible — positional reference only
+      gsap.set(anchor, { opacity: 0 });
+
+      // Splash logo: centered, large, fixed
+      gsap.set(splash, {
+        position: "fixed",
+        xPercent: -50,
+        yPercent: -50,
+        left: "50%",
+        top: "50%",
+        width: "clamp(320px, 100vw, 680px)",
+        zIndex: 60,
+        opacity: 1,
+      });
+
+      // ── Scroll timeline ────────────────────────────────────────────────────
+      // Section pinned for 200% of scroll distance:
+      //   0  → 45% : splash logo travels to anchor position & shrinks
+      //   35%→ 65% : header fades in
+      //   45%→ 90% : hero text content staggers in
+
+      const tl = gsap.timeline({
+        scrollTrigger: {
+          trigger: section,
+          start: "top top",
+          end: "+=200%",
+          scrub: 0.7,
+          pin: true,
+          anticipatePin: 1,
+        },
+      });
+
+      // Logo travels from center → anchor's position (dynamic, recalculated on resize)
+      tl.to(
+        splash,
+        {
+          left: () => {
+            const r = anchor.getBoundingClientRect();
+            return r.left + r.width / 2 + "px";
+          },
+          top: () => {
+            const r = anchor.getBoundingClientRect();
+            return r.top + r.height / 2 + "px";
+          },
+          xPercent: -50,
+          yPercent: -50,
+          width: () => anchor.getBoundingClientRect().width + "px",
+          ease: "power2.inOut",
+          duration: 0.45,
+          invalidateOnRefresh: true,
+        },
+        0,
+      );
+
+      // Scroll hint fades out immediately
+      tl.to(
+        scrollHintRef.current,
+        { opacity: 0, duration: 0.1, ease: "power1.in" },
+        0,
+      );
+
+      // Header fades in
+      tl.to(
+        header,
+        {
+          opacity: 1,
+          y: 0,
+          pointerEvents: "auto",
+          duration: 0.25,
+          ease: "power2.out",
+        },
+        0.35,
+      );
+
+      // Content stagger in
+      tl.to(
+        [
+          taglineRef.current,
+          headlineRef.current,
+          descRef.current,
+          metaRef.current,
+          ctaRef.current,
+        ],
+        {
+          opacity: 1,
+          y: 0,
+          stagger: 0.07,
+          duration: 0.35,
+          ease: "power2.out",
+        },
+        0.42,
+      );
+    }, sectionRef);
+
+    return () => {
+      ctx.revert();
+      if (header) {
+        gsap.set(header, { opacity: 1, y: 0, pointerEvents: "auto" });
+      }
+    };
+  }, []);
 
   return (
-    // <section
-    //   ref={ref}
-    //   className="relative min-h-svh flex items-center justify-center overflow-hidden bg-black"
-    // >
     <section
-      ref={ref}
-      className="bg-cover bg-center relative min-h-svh flex items-center justify-center overflow-hidden bg-black"
+      ref={sectionRef}
+      className="relative min-h-svh flex items-center justify-center overflow-hidden bg-black bg-cover bg-center"
       style={{ backgroundImage: "url('/tedxbg.webp')" }}
     >
-      {/* Layered background — subtle, not screaming */}
-      <motion.div
-        style={{ y: bgY }}
-        className="absolute inset-0 bg-linear-to-b from-black/70 via-[#0a0a0a] to-black/50"
-        // className="absolute inset-0 "
-      />
+      {/* Background layers */}
+      <div className="absolute inset-0 bg-gradient-to-b from-black/70 via-[#0a0a0a]/80 to-black/60" />
       <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(255,43,6,0.08)_0%,transparent_70%)]" />
 
-      {/* Grain texture – adds a photographic feel */}
+      {/* Grain */}
       <div
         className="absolute inset-0 opacity-[0.03] pointer-events-none hidden md:block"
         style={{
@@ -40,57 +173,61 @@ export function Hero() {
         }}
       />
 
-      <motion.div
-        style={{ opacity: textOpacity, y: textY }}
-        className="relative z-10 max-w-4xl mx-auto px-5 sm:px-8 text-center"
-      >
-        {/* Logo */}
-        <motion.img
+      {/*
+        Splash logo — position:fixed, starts large + centered.
+        GSAP animates it to the anchor's exact bounding rect.
+      */}
+      <img
+        ref={splashLogoRef}
+        src={logo}
+        alt="TEDxFISAT"
+        className="pointer-events-none select-none"
+        style={{ width: "clamp(320px, 100vw, 680px)" }}
+      />
+
+      {/* Main hero content */}
+      <div className="relative z-10 max-w-4xl mx-auto px-5 sm:px-8 text-center">
+        {/*
+          Anchor logo — invisible, lives exactly where the logo should
+          end up after scrolling. GSAP reads getBoundingClientRect() on
+          this element to know the target position + size.
+        */}
+        <img
+          ref={logoAnchorRef}
           src={logo}
-          alt="TEDxFISAT"
+          alt=""
+          aria-hidden="true"
           className="h-12 sm:h-16 md:h-20 w-auto mx-auto mb-6"
-          initial={{ opacity: 0, scale: 0.92 }}
-          animate={{ opacity: 1, scale: 1 }}
-          transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
+          style={{ opacity: 0 }}
         />
 
-        <motion.p
+        <p
+          ref={taglineRef}
           className="text-sm sm:text-base tracking-[0.2em] uppercase text-white/40 mb-8 sm:mb-10"
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ duration: 0.6, delay: 0.3 }}
         >
           Ideas Worth Spreading
-        </motion.p>
+        </p>
 
-        {/* Main headline */}
-        <motion.h1
-          className="text-[clamp(2rem,7vw,5rem)] leading-[1.05] tracking-tight text-white mb-6"
-          initial={{ opacity: 0, y: 24 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, delay: 0.2, ease: [0.22, 1, 0.36, 1] }}
+        <h1
+          ref={headlineRef}
+          className="text-[clamp(2rem,10vw,5rem)] leading-[1.05] tracking-tight text-white mb-6"
         >
           <span className="font-bold">Paradox</span>{" "}
           <span className="font-light">of</span>{" "}
           <span className="font-light italic text-white/80">Choices</span>
-        </motion.h1>
+        </h1>
 
-        <motion.p
+        <p
+          ref={descRef}
           className="text-base sm:text-lg text-white/50 max-w-xl mx-auto leading-relaxed mb-10 sm:mb-12"
-          initial={{ opacity: 0, y: 16 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.7, delay: 0.4, ease: [0.22, 1, 0.36, 1] }}
         >
           An extraordinary day of inspiration and innovation — challenging
           everything you thought you knew.
-        </motion.p>
+        </p>
 
-        {/* Event meta */}
-        <motion.div
+        <div
+          ref={metaRef}
           className="flex flex-wrap items-center justify-center gap-x-6 gap-y-3 text-sm text-white/60 mb-10 sm:mb-14"
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ duration: 0.6, delay: 0.55 }}
         >
           <span className="flex items-center gap-2">
             <Calendar className="w-4 h-4 text-[#ed0028]" />
@@ -101,38 +238,29 @@ export function Hero() {
             <MapPin className="w-4 h-4 text-[#ed0028]" />
             FISAT Auditorium, Angamaly
           </span>
-        </motion.div>
+        </div>
 
-        {/* CTA */}
-        {/* <motion.div
-          initial={{ opacity: 0, y: 12 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, delay: 0.7 }}
-        >
-          <a
-            href="#register"
-            className="inline-block px-8 py-3.5 bg-[#FF2B06] text-white text-sm sm:text-base font-medium rounded-lg hover:bg-[#e02505] active:scale-[0.97] transition-all duration-200"
-          >
-            Register Now
-          </a>
-        </motion.div> */}
-        <ButtonWithIconDemo />
-      </motion.div>
+        <div ref={ctaRef}>
+          <ButtonWithIconDemo />
+        </div>
+      </div>
 
       {/* Scroll hint */}
-      <motion.div
-        className="absolute bottom-6 sm:bottom-10 left-1/2 -translate-x-1/2"
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ delay: 1.2, duration: 0.6 }}
+      <div
+        ref={scrollHintRef}
+        className="absolute bottom-6 sm:bottom-10 left-1/2 -translate-x-1/2 z-20"
       >
-        <motion.div
-          animate={{ y: [0, 6, 0] }}
-          transition={{ duration: 2, repeat: Infinity, ease: "easeInOut" }}
-        >
-          <ArrowDown className="w-5 h-5 text-white/25" />
-        </motion.div>
-      </motion.div>
+        <div style={{ animation: "scrollBounce 2s ease-in-out infinite" }}>
+          <ArrowDown className="w-5 h-5 text-white/30" />
+        </div>
+      </div>
+
+      <style>{`
+        @keyframes scrollBounce {
+          0%, 100% { transform: translateY(0); }
+          50%       { transform: translateY(6px); }
+        }
+      `}</style>
     </section>
   );
 }

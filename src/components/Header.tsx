@@ -20,7 +20,6 @@ export function Header() {
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
-  // Lock body scroll when mobile menu is open
   useEffect(() => {
     document.body.style.overflow = isMobileMenuOpen ? "hidden" : "";
     return () => {
@@ -30,7 +29,6 @@ export function Header() {
 
   const scrollTo = useCallback((id: string) => {
     setIsMobileMenuOpen(false);
-    // small delay to let menu close before scrolling
     setTimeout(() => {
       document.getElementById(id)?.scrollIntoView({ behavior: "smooth" });
     }, 100);
@@ -38,8 +36,13 @@ export function Header() {
 
   return (
     <>
+      {/*
+        opacity and transform are set to hidden by GSAP in Hero.tsx on mount.
+        GSAP reveals this header as the user scrolls through the hero intro.
+        No initial CSS hiding needed here — GSAP owns that state.
+      */}
       <header
-        className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 ease-out ${
+        className={`fixed top-0 left-0 right-0 z-50 transition-colors duration-500 ease-out ${
           isScrolled
             ? "bg-black/90 backdrop-blur-md shadow-[0_1px_0_rgba(255,255,255,0.06)]"
             : "bg-transparent"
@@ -47,6 +50,7 @@ export function Header() {
       >
         <div className="max-w-7xl mx-auto px-5 sm:px-8">
           <div className="flex items-center justify-between h-16 sm:h-20">
+            {/* Header's own logo — always present, separate from the hero splash logo */}
             <a href="#" className="relative z-50 shrink-0">
               <img src={logo} alt="TEDxFISAT" className="h-8 sm:h-10 w-auto" />
             </a>

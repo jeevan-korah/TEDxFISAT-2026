@@ -1,5 +1,5 @@
-import { useEffect, useState } from 'react';
-import { motion } from 'motion/react';
+import { useEffect, useState } from "react";
+import { motion } from "motion/react";
 import logo from "../../public/logo-white.png";
 
 export function Loader({ onComplete }: { onComplete: () => void }) {
