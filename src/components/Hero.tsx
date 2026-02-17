@@ -26,129 +26,146 @@ export function Hero() {
 
   useEffect(() => {
     const header = document.querySelector("header") as HTMLElement | null;
+    const anchor = logoAnchorRef.current;
 
-    const ctx = gsap.context(() => {
-      const splash = splashLogoRef.current;
-      const anchor = logoAnchorRef.current;
-      const section = sectionRef.current;
+    let ctx: ReturnType<typeof gsap.context>;
 
-      if (!splash || !anchor || !section) return;
+    const init = () => {
+      ctx = gsap.context(() => {
+        const splash = splashLogoRef.current;
+        const section = sectionRef.current;
 
-      // ── Initial states ─────────────────────────────────────────────────────
+        if (!splash || !anchor || !section) return;
 
-      // Header: hidden
-      if (header) {
-        gsap.set(header, { opacity: 0, y: -16, pointerEvents: "none" });
-      }
+        // ── Initial states ─────────────────────────────────────────────────────
 
-      // Content items: hidden
-      gsap.set(
-        [
-          taglineRef.current,
-          headlineRef.current,
-          descRef.current,
-          metaRef.current,
-          ctaRef.current,
-        ],
-        { opacity: 0, y: 28 },
-      );
+        // Header: hidden
+        if (header) {
+          gsap.set(header, { opacity: 0, y: -16, pointerEvents: "none" });
+        }
 
-      // Anchor logo: always invisible — positional reference only
-      gsap.set(anchor, { opacity: 0 });
+        // Content items: hidden
+        gsap.set(
+          [
+            taglineRef.current,
+            headlineRef.current,
+            descRef.current,
+            metaRef.current,
+            ctaRef.current,
+          ],
+          { opacity: 0, y: 28 },
+        );
 
-      // Splash logo: centered, large, fixed
-      gsap.set(splash, {
-        position: "fixed",
-        xPercent: -50,
-        yPercent: -50,
-        left: "50%",
-        top: "50%",
-        width: "clamp(320px, 100vw, 680px)",
-        zIndex: 60,
-        opacity: 1,
-      });
+        // Anchor logo: always invisible — positional reference only
+        gsap.set(anchor, { opacity: 0 });
 
-      // ── Scroll timeline ────────────────────────────────────────────────────
-      // Section pinned for 200% of scroll distance:
-      //   0  → 45% : splash logo travels to anchor position & shrinks
-      //   35%→ 65% : header fades in
-      //   45%→ 90% : hero text content staggers in
-
-      const tl = gsap.timeline({
-        scrollTrigger: {
-          trigger: section,
-          start: "top top",
-          end: "+=200%",
-          scrub: 0.7,
-          pin: true,
-          anticipatePin: 1,
-        },
-      });
-
-      // Logo travels from center → anchor's position (dynamic, recalculated on resize)
-      tl.to(
-        splash,
-        {
-          left: () => {
-            const r = anchor.getBoundingClientRect();
-            return r.left + r.width / 2 + "px";
-          },
-          top: () => {
-            const r = anchor.getBoundingClientRect();
-            return r.top + r.height / 2 + "px";
-          },
+        // Splash logo: centered, large, fixed
+        gsap.set(splash, {
+          position: "fixed",
           xPercent: -50,
           yPercent: -50,
-          width: () => anchor.getBoundingClientRect().width + "px",
-          ease: "power2.inOut",
-          duration: 0.45,
-          invalidateOnRefresh: true,
-        },
-        0,
-      );
-
-      // Scroll hint fades out immediately
-      tl.to(
-        scrollHintRef.current,
-        { opacity: 0, duration: 0.1, ease: "power1.in" },
-        0,
-      );
-
-      // Header fades in
-      tl.to(
-        header,
-        {
+          left: "50%",
+          top: "50%",
+          width: "clamp(320px, 100vw, 680px)",
+          zIndex: 60,
           opacity: 1,
-          y: 0,
-          pointerEvents: "auto",
-          duration: 0.25,
-          ease: "power2.out",
-        },
-        0.35,
-      );
+        });
 
-      // Content stagger in
-      tl.to(
-        [
-          taglineRef.current,
-          headlineRef.current,
-          descRef.current,
-          metaRef.current,
-          ctaRef.current,
-        ],
-        {
-          opacity: 1,
-          y: 0,
-          stagger: 0.07,
-          duration: 0.35,
-          ease: "power2.out",
-        },
-        0.42,
-      );
-    }, sectionRef);
+        // ── Scroll timeline ────────────────────────────────────────────────────
+        // Section pinned for 200% of scroll distance:
+        //   0  → 45% : splash logo travels to anchor position & shrinks
+        //   35%→ 65% : header fades in
+        //   45%→ 90% : hero text content staggers in
+
+        const tl = gsap.timeline({
+          scrollTrigger: {
+            trigger: section,
+            start: "top top",
+            end: "+=200%",
+            scrub: 0.7,
+            pin: true,
+            anticipatePin: 1,
+          },
+        });
+
+        // Logo travels from center → anchor's position (dynamic, recalculated on resize)
+        tl.to(
+          splash,
+          {
+            left: () => {
+              const r = anchor.getBoundingClientRect();
+              return r.left + r.width / 2 + "px";
+            },
+            top: () => {
+              const r = anchor.getBoundingClientRect();
+              return r.top + r.height / 2 + "px";
+            },
+            xPercent: -50,
+            yPercent: -50,
+            width: () => {
+              const w = anchor.getBoundingClientRect().width;
+              // Fallback to natural rendered size if rect hasn't painted yet
+              return (w > 0 ? w : anchor.offsetWidth) + "px";
+            },
+            ease: "power2.inOut",
+            duration: 0.45,
+            invalidateOnRefresh: true,
+          },
+          0,
+        );
+
+        // Scroll hint fades out immediately
+        tl.to(
+          scrollHintRef.current,
+          { opacity: 0, duration: 0.1, ease: "power1.in" },
+          0,
+        );
+
+        // Header fades in
+        tl.to(
+          header,
+          {
+            opacity: 1,
+            y: 0,
+            pointerEvents: "auto",
+            duration: 0.25,
+            ease: "power2.out",
+          },
+          0.35,
+        );
+
+        // Content stagger in
+        tl.to(
+          [
+            taglineRef.current,
+            headlineRef.current,
+            descRef.current,
+            metaRef.current,
+            ctaRef.current,
+          ],
+          {
+            opacity: 1,
+            y: 0,
+            stagger: 0.07,
+            duration: 0.35,
+            ease: "power2.out",
+          },
+          0.42,
+        );
+      }); // end ctx
+    }; // end init
+
+    // If the anchor image is already loaded (cached), run immediately.
+    // Otherwise wait for the load event so getBoundingClientRect() is reliable.
+    if (anchor && anchor.complete && anchor.naturalWidth > 0) {
+      init();
+    } else if (anchor) {
+      anchor.addEventListener("load", init, { once: true });
+    }
 
     return () => {
-      ctx.revert();
+      anchor?.removeEventListener("load", init);
+      ctx?.revert();
       if (header) {
         gsap.set(header, { opacity: 1, y: 0, pointerEvents: "auto" });
       }
@@ -210,7 +227,7 @@ export function Hero() {
 
         <h1
           ref={headlineRef}
-          className="text-[clamp(2rem,10vw,5rem)] leading-[1.05] tracking-tight text-white mb-6"
+          className="text-[clamp(2rem,7vw,5rem)] leading-[1.05] tracking-tight text-white mb-6"
         >
           <span className="font-bold">Paradox</span>{" "}
           <span className="font-light">of</span>{" "}

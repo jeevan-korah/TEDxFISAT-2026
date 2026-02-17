@@ -13,9 +13,9 @@ export function Loader({ onComplete }: { onComplete: () => void }) {
           setTimeout(onComplete, 400);
           return 100;
         }
-        return prev + 1;
+        return prev + 3;
       });
-    }, 20);
+    }, 25);
 
     return () => clearInterval(interval);
   }, [onComplete]);
