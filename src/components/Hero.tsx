@@ -267,7 +267,7 @@ export function Hero() {
           <span className="font-bold">The</span>{" "}
           <span className="font-bold">Paradox</span>{" "}
           <span className="font-light italic text-white/80">of</span>{" "}
-          <span className="font-light italic text-white/80">Choices</span>
+          <span className="font-light italic text-white/80">Choice</span>
         </h1>
 
         <p

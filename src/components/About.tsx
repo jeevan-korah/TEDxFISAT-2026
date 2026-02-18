@@ -56,9 +56,7 @@ export function About() {
             <h2 className="text-3xl sm:text-4xl lg:text-5xl text-white font-bold leading-tight">
               The Paradox
               <br />
-              <span className="text-white/40 font-light italic">
-                of Choices
-              </span>
+              <span className="text-white/40 font-light italic">of Choice</span>
             </h2>
           </motion.div>
 
