@@ -4,6 +4,8 @@ import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import ButtonWithIconDemo from "./ui/ButtonWithIcon";
 import logo from "../../public/logo-white.png";
+import Particles from "./ui/Particles";
+import Galaxy from "./ui/Galaxy";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -66,7 +68,8 @@ export function Hero() {
           yPercent: -50,
           left: "50%",
           top: "50%",
-          width: "clamp(320px, 100vw, 680px)",
+          width: "680px", // base size
+          scale: 1, // 🔥 increase this
           zIndex: 60,
           opacity: 1,
         });
@@ -107,6 +110,8 @@ export function Hero() {
               // Fallback to natural rendered size if rect hasn't painted yet
               return (w > 0 ? w : anchor.offsetWidth) + "px";
             },
+            scale: 1, // shrink back to normal
+
             ease: "power2.inOut",
             duration: 0.45,
             invalidateOnRefresh: true,
@@ -179,6 +184,36 @@ export function Hero() {
       style={{ backgroundImage: "url('/tedxbg.webp')" }}
     >
       {/* Background layers */}
+      <div className="absolute inset-0 w-100% h-100%">
+        <Particles
+          particleColors={["#ffffff"]}
+          particleCount={200}
+          particleSpread={15}
+          speed={0.02}
+          particleBaseSize={100}
+          moveParticlesOnHover={false}
+          alphaParticles={false}
+          disableRotation={false}
+          pixelRatio={1}
+          className="w-100% h-100%"
+        />
+        {/* <Galaxy
+          mouseRepulsion
+          mouseInteraction
+          density={1}
+          glowIntensity={0.1}
+          saturation={0}
+          hueShift={50}
+          twinkleIntensity={0.1}
+          rotationSpeed={0.1}
+          repulsionStrength={2}
+          autoCenterRepulsion={0}
+          starSpeed={0.5}
+          speed={1}
+          // className="w-100% h-100%"
+        /> */}
+      </div>
+
       <div className="absolute inset-0 bg-gradient-to-b from-black/70 via-[#0a0a0a]/80 to-black/60" />
       <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(255,43,6,0.08)_0%,transparent_70%)]" />
 
@@ -229,17 +264,19 @@ export function Hero() {
           ref={headlineRef}
           className="text-[clamp(2rem,10vw,5rem)] leading-[1.05] tracking-tight text-white mb-6"
         >
+          <span className="font-bold">The</span>{" "}
           <span className="font-bold">Paradox</span>{" "}
-          <span className="font-light">of</span>{" "}
+          <span className="font-light italic text-white/80">of</span>{" "}
           <span className="font-light italic text-white/80">Choices</span>
         </h1>
 
         <p
           ref={descRef}
-          className="text-base sm:text-lg text-white/50 max-w-xl mx-auto leading-relaxed mb-10 sm:mb-12"
+          className="text-md md:text-xl text-white/50 italic mx-auto leading-relaxed mb-10 sm:mb-12"
         >
-          An extraordinary day of inspiration and innovation — challenging
-          everything you thought you knew.
+          {/* An extraordinary day of inspiration and innovation — challenging
+          everything you thought you knew. */}
+          "Why More Is Less"
         </p>
 
         <div

@@ -1,38 +1,43 @@
-import { motion } from 'motion/react';
-import { Lightbulb, Users, Rocket, Globe } from 'lucide-react';
+import { motion } from "motion/react";
+import { Lightbulb, Users, Rocket, Globe } from "lucide-react";
 
 const pillars = [
   {
     icon: Lightbulb,
-    title: 'Innovative Ideas',
-    description: 'Groundbreaking concepts that challenge conventional thinking.',
+    title: "Innovative Ideas",
+    description:
+      "Groundbreaking concepts that challenge conventional thinking.",
   },
   {
     icon: Users,
-    title: 'Diverse Voices',
-    description: 'Perspectives from leaders across technology, arts, and science.',
+    title: "Diverse Voices",
+    description:
+      "Perspectives from leaders across technology, arts, and science.",
   },
   {
     icon: Rocket,
-    title: 'Future Forward',
-    description: 'Solutions that are actively shaping the world of tomorrow.',
+    title: "Future Forward",
+    description: "Solutions that are actively shaping the world of tomorrow.",
   },
   {
     icon: Globe,
-    title: 'Global Impact',
-    description: 'A community passionate about driving positive change.',
+    title: "Global Impact",
+    description: "A community passionate about driving positive change.",
   },
 ];
 
 const stats = [
-  { value: '500+', label: 'Expected Attendees' },
-  { value: '12+', label: 'Speakers' },
-  { value: '8hrs', label: 'Of Ideas & Networking' },
+  { value: "500+", label: "Expected Attendees" },
+  { value: "12+", label: "Speakers" },
+  { value: "8hrs", label: "Of Ideas & Networking" },
 ];
 
 export function About() {
   return (
-    <section id="about" className="relative py-24 sm:py-32 bg-[#0a0a0a] overflow-hidden">
+    <section
+      id="about"
+      className="relative py-24 sm:py-32 bg-[#0a0a0a] overflow-hidden"
+    >
       {/* Subtle side accent */}
       <div className="absolute top-0 right-0 w-1/3 h-full bg-linear-to-l from-[#FF2B06]/3 to-transparent pointer-events-none" />
 
@@ -49,8 +54,11 @@ export function About() {
               About TEDxFISAT
             </span>
             <h2 className="text-3xl sm:text-4xl lg:text-5xl text-white font-bold leading-tight">
-              Beyond<br />
-              <span className="text-white/40 font-light italic">Boundaries</span>
+              The Paradox
+              <br />
+              <span className="text-white/40 font-light italic">
+                of Choices
+              </span>
             </h2>
           </motion.div>
 
@@ -103,7 +111,10 @@ export function About() {
           className="flex flex-col sm:flex-row items-center justify-around gap-8 sm:gap-4 py-10 sm:py-12 rounded-2xl bg-white/[0.02] border border-white/[0.05]"
         >
           {stats.map((stat, i) => (
-            <div key={stat.label} className="text-center flex flex-col items-center">
+            <div
+              key={stat.label}
+              className="text-center flex flex-col items-center"
+            >
               <span className="text-3xl sm:text-4xl lg:text-5xl font-bold text-[#FF2B06] tabular-nums">
                 {stat.value}
               </span>

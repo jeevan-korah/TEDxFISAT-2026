@@ -210,6 +210,7 @@
 import React, { useEffect, useRef } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
+import AkhilSreekumar from "../../public/speakers/AkhilSreekumar.png";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -224,77 +225,137 @@ type Speaker = {
   }[];
 };
 
+// const speakers: Speaker[] = [
+//   {
+//     name: "Anna Susan Roy",
+//     role: "Fashion Actor & Model",
+//     tagline: "Rising star in fashion and entertainment.",
+//     image: jeevanImage,
+//     content: [
+//       { text: "Delivering " },
+//       { text: "Memorable & Talented", highlight: true },
+//       { text: " performances in films and collaborations with top brands as " },
+//       { text: "actress.", highlight: true },
+//     ],
+//   },
+//   {
+//     name: "Advin Roy",
+//     role: "Product Designer at Google",
+//     tagline: "Mentor & AI-powered product builder.",
+//     image: "https://images.unsplash.com/photo-1500648767791-00dcc994a43e",
+//     content: [
+//       { text: "Empowering next generation of designers through " },
+//       { text: "Thoughtful & Inclusive Design", highlight: true },
+//       { text: " in " },
+//       { text: "user-centric solutions.", highlight: true },
+//     ],
+//   },
+//   {
+//     name: "Dr. Meera Nair",
+//     role: "Neuroscientist & Researcher",
+//     tagline: "Exploring the science behind human potential.",
+//     image: "https://images.unsplash.com/photo-1544005313-94ddf0286df2",
+//     content: [
+//       { text: "Bridging " },
+//       { text: "Neuroscience & Human Creativity", highlight: true },
+//       { text: " to unlock the future of " },
+//       { text: "cognitive innovation.", highlight: true },
+//     ],
+//   },
+//   {
+//     name: "Arjun Menon",
+//     role: "Climate Entrepreneur",
+//     tagline: "Building scalable sustainability startups.",
+//     image: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d",
+//     content: [
+//       { text: "Driving impact through " },
+//       { text: "Sustainable Innovation", highlight: true },
+//       { text: " and bold solutions for a " },
+//       { text: "greener tomorrow.", highlight: true },
+//     ],
+//   },
+//   {
+//     name: "Sana Iqbal",
+//     role: "Digital Creator & Storyteller",
+//     tagline: "Redefining narratives in the digital age.",
+//     image: "https://images.unsplash.com/photo-1494790108377-be9c29b29330",
+//     content: [
+//       { text: "Transforming stories into " },
+//       { text: "Powerful Digital Movements", highlight: true },
+//       { text: " that inspire global " },
+//       { text: "communities.", highlight: true },
+//     ],
+//   },
+//   {
+//     name: "Rahul Verma",
+//     role: "AI Startup Founder",
+//     tagline: "Shaping the future of intelligent systems.",
+//     image: "https://images.unsplash.com/photo-1506794778202-cad84cf45f1d",
+//     content: [
+//       { text: "Building the next wave of " },
+//       { text: "AI-driven Products", highlight: true },
+//       { text: " that redefine how humans and machines " },
+//       { text: "collaborate.", highlight: true },
+//     ],
+//   },
+// ];
+
 const speakers: Speaker[] = [
   {
-    name: "Anna Susan Roy",
-    role: "Fashion Actor & Model",
-    tagline: "Rising star in fashion and entertainment.",
-    image: "https://images.unsplash.com/photo-1529626455594-4ff0802cfb7e",
+    name: "Akhil Sreekumar",
+    role: "Social Media Influencer & Glitter Artist",
+    tagline: "Art That Shines Beyond Canvas",
+    image: AkhilSreekumar, // replace with actual import or image URL
     content: [
-      { text: "Delivering " },
-      { text: "Memorable & Talented", highlight: true },
-      { text: " performances in films and collaborations with top brands as " },
-      { text: "actress.", highlight: true },
+      {
+        text: "Exploring how creativity can transform ordinary expression into ",
+      },
+      { text: "immersive visual storytelling", highlight: true },
+      {
+        text: " that builds identity, confidence, and community in the digital age.",
+      },
     ],
   },
   {
-    name: "Advin Roy",
-    role: "Product Designer at Google",
-    tagline: "Mentor & AI-powered product builder.",
-    image: "https://images.unsplash.com/photo-1500648767791-00dcc994a43e",
+    name: "Sabareesh",
+    role: "Standup Comedian & Marketer",
+    tagline: "Humor Meets Human Insight",
+    image: AkhilSreekumar,
     content: [
-      { text: "Empowering next generation of designers through " },
-      { text: "Thoughtful & Inclusive Design", highlight: true },
-      { text: " in " },
-      { text: "user-centric solutions.", highlight: true },
+      { text: "Decoding how " },
+      { text: "everyday cultural moments", highlight: true },
+      {
+        text: " can become powerful tools for connection, relatability, and impact through comedy.",
+      },
     ],
   },
   {
-    name: "Dr. Meera Nair",
-    role: "Neuroscientist & Researcher",
-    tagline: "Exploring the science behind human potential.",
-    image: "https://images.unsplash.com/photo-1544005313-94ddf0286df2",
+    name: "Abhijith Anilkumar",
+    role: "Singer & Performer",
+    tagline: "Tradition Reimagined Through Sound",
+    image: AkhilSreekumar,
     content: [
-      { text: "Bridging " },
-      { text: "Neuroscience & Human Creativity", highlight: true },
-      { text: " to unlock the future of " },
-      { text: "cognitive innovation.", highlight: true },
+      { text: "Blending " },
+      {
+        text: "Carnatic heritage with contemporary performance",
+        highlight: true,
+      },
+      {
+        text: " to redefine how classical music resonates with modern audiences.",
+      },
     ],
   },
   {
-    name: "Arjun Menon",
-    role: "Climate Entrepreneur",
-    tagline: "Building scalable sustainability startups.",
-    image: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d",
+    name: "Sohan Roy",
+    role: "Entrepreneur & Visionary Leader",
+    tagline: "Leadership That Builds Legacies",
+    image: AkhilSreekumar,
     content: [
-      { text: "Driving impact through " },
-      { text: "Sustainable Innovation", highlight: true },
-      { text: " and bold solutions for a " },
-      { text: "greener tomorrow.", highlight: true },
-    ],
-  },
-  {
-    name: "Sana Iqbal",
-    role: "Digital Creator & Storyteller",
-    tagline: "Redefining narratives in the digital age.",
-    image: "https://images.unsplash.com/photo-1494790108377-be9c29b29330",
-    content: [
-      { text: "Transforming stories into " },
-      { text: "Powerful Digital Movements", highlight: true },
-      { text: " that inspire global " },
-      { text: "communities.", highlight: true },
-    ],
-  },
-  {
-    name: "Rahul Verma",
-    role: "AI Startup Founder",
-    tagline: "Shaping the future of intelligent systems.",
-    image: "https://images.unsplash.com/photo-1506794778202-cad84cf45f1d",
-    content: [
-      { text: "Building the next wave of " },
-      { text: "AI-driven Products", highlight: true },
-      { text: " that redefine how humans and machines " },
-      { text: "collaborate.", highlight: true },
+      { text: "Sharing insights on how bold vision and " },
+      { text: "purpose-driven leadership", highlight: true },
+      {
+        text: " can transform industries and inspire sustainable global impact.",
+      },
     ],
   },
 ];
@@ -400,11 +461,11 @@ export const SpeakerShowcase: React.FC = () => {
                 >
                   {/* Image */}
                   <div className="flex-shrink-0 speaker-image">
-                    <div className="relative rounded-lg overflow-hidden border border-white/10">
+                    <div className="relative rounded-lg overflow-hidden ">
                       <img
                         src={`${speaker.image}?auto=format&fit=crop&w=500&q=80`}
                         alt={speaker.name}
-                        className="w-[200px] sm:w-[220px] h-[260px] object-cover grayscale hover:grayscale-0 transition duration-500"
+                        className="w-[220px] sm:w-[220px] h-[260px] object-cover hover:grayscale-0 transition duration-500"
                       />
                     </div>
                   </div>
