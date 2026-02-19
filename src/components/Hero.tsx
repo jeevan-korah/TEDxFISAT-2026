@@ -29,16 +29,18 @@ export function Hero() {
   useEffect(() => {
     const header = document.querySelector("header") as HTMLElement | null;
     const anchor = logoAnchorRef.current;
+    const splash = splashLogoRef.current;
+    const section = sectionRef.current;
+
+    if (!splash || !anchor || !section) {
+      console.warn("Required refs not found for hero animation");
+      return;
+    }
 
     let ctx: ReturnType<typeof gsap.context>;
 
     const init = () => {
       ctx = gsap.context(() => {
-        const splash = splashLogoRef.current;
-        const section = sectionRef.current;
-
-        if (!splash || !anchor || !section) return;
-
         // ── Initial states ─────────────────────────────────────────────────────
 
         // Header: hidden
@@ -62,14 +64,18 @@ export function Hero() {
         gsap.set(anchor, { opacity: 0 });
 
         // Splash logo: centered, large, fixed
+        // Responsive scale: smaller on mobile, larger on desktop
+        const isMobile = window.innerWidth < 768;
+        const initialScale = isMobile ? 1.2 : 1.8;
+
         gsap.set(splash, {
           position: "fixed",
           xPercent: -50,
           yPercent: -50,
           left: "50%",
           top: "50%",
-          width: "680px", // base size
-          scale: 1, // 🔥 increase this
+          width: "clamp(280px, 70vw, 680px)", // Reduced from 320px and 80vw
+          scale: initialScale,
           zIndex: 60,
           opacity: 1,
         });
@@ -85,9 +91,10 @@ export function Hero() {
             trigger: section,
             start: "top top",
             end: "+=200%",
-            scrub: 0.7,
+            scrub: 1,
             pin: true,
             anticipatePin: 1,
+            invalidateOnRefresh: true,
           },
         });
 
@@ -106,15 +113,12 @@ export function Hero() {
             xPercent: -50,
             yPercent: -50,
             width: () => {
-              const w = anchor.getBoundingClientRect().width;
-              // Fallback to natural rendered size if rect hasn't painted yet
-              return (w > 0 ? w : anchor.offsetWidth) + "px";
+              const r = anchor.getBoundingClientRect();
+              return (r.width > 0 ? r.width : anchor.offsetWidth) + "px";
             },
-            scale: 1, // shrink back to normal
-
+            scale: 1,
             ease: "power2.inOut",
             duration: 0.45,
-            invalidateOnRefresh: true,
           },
           0,
         );
@@ -160,19 +164,61 @@ export function Hero() {
       }); // end ctx
     }; // end init
 
-    // If the anchor image is already loaded (cached), run immediately.
-    // Otherwise wait for the load event so getBoundingClientRect() is reliable.
-    if (anchor && anchor.complete && anchor.naturalWidth > 0) {
-      init();
-    } else if (anchor) {
-      anchor.addEventListener("load", init, { once: true });
+    // Wait for both images to load AND for next frame to ensure layout
+    const imagesLoaded = () => {
+      return (
+        anchor.complete &&
+        anchor.naturalWidth > 0 &&
+        splash.complete &&
+        splash.naturalWidth > 0
+      );
+    };
+
+    if (imagesLoaded()) {
+      // Use RAF to ensure paint has occurred
+      requestAnimationFrame(() => {
+        requestAnimationFrame(init);
+      });
+    } else {
+      // Wait for both to load
+      let loadedCount = 0;
+      const checkLoaded = anchor.complete && anchor.naturalWidth > 0 ? 1 : 0;
+      loadedCount += checkLoaded;
+      loadedCount += splash.complete && splash.naturalWidth > 0 ? 1 : 0;
+
+      const onLoad = () => {
+        loadedCount++;
+        if (loadedCount === 2) {
+          requestAnimationFrame(() => {
+            requestAnimationFrame(init);
+          });
+        }
+      };
+
+      if (!anchor.complete || anchor.naturalWidth === 0) {
+        anchor.addEventListener("load", onLoad, { once: true });
+      }
+      if (!splash.complete || splash.naturalWidth === 0) {
+        splash.addEventListener("load", onLoad, { once: true });
+      }
+
+      // If already loaded during setup
+      if (loadedCount === 2) {
+        requestAnimationFrame(() => {
+          requestAnimationFrame(init);
+        });
+      }
     }
 
     return () => {
-      anchor?.removeEventListener("load", init);
       ctx?.revert();
+
+      // Reset all modified elements
       if (header) {
-        gsap.set(header, { opacity: 1, y: 0, pointerEvents: "auto" });
+        gsap.set(header, { clearProps: "all" });
+      }
+      if (splash) {
+        gsap.set(splash, { clearProps: "all" });
       }
     };
   }, []);
@@ -210,7 +256,6 @@ export function Hero() {
           autoCenterRepulsion={0}
           starSpeed={0.5}
           speed={1}
-          // className="w-100% h-100%"
         /> */}
       </div>
 
@@ -234,7 +279,7 @@ export function Hero() {
         src={logo}
         alt="TEDxFISAT"
         className="pointer-events-none select-none"
-        style={{ width: "clamp(320px, 100vw, 680px)" }}
+        style={{ width: "clamp(280px, 70vw, 680px)" }}
       />
 
       {/* Main hero content */}
@@ -274,8 +319,6 @@ export function Hero() {
           ref={descRef}
           className="text-md md:text-xl text-white/50 italic mx-auto leading-relaxed mb-10 sm:mb-12"
         >
-          {/* An extraordinary day of inspiration and innovation — challenging
-          everything you thought you knew. */}
           "Why More Is Less"
         </p>
 
