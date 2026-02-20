@@ -1,6 +1,5 @@
 import { useEffect, useMemo, useRef, useCallback } from "react";
 import { useGesture } from "@use-gesture/react";
-import logo from "../../../public/abhijay.webp";
 
 type ImageItem = string | { src: string; alt?: string };
 
@@ -60,10 +59,6 @@ const DEFAULT_IMAGES: ImageItem[] = [
   },
   {
     src: "https://pbs.twimg.com/media/Gyla7NnXMAAXSo_?format=jpg&name=large",
-    alt: "Social media image",
-  },
-  {
-    src: logo,
     alt: "Social media image",
   },
 ];
