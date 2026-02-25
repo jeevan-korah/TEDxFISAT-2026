@@ -1,22 +1,28 @@
-import { motion } from 'motion/react';
-import { ImageWithFallback } from './figma/ImageWithFallback';
-import { MapPin, Building, Car, Train } from 'lucide-react';
+import { motion } from "motion/react";
+import { ImageWithFallback } from "./figma/ImageWithFallback";
+import { MapPin, Building, Car, Train } from "lucide-react";
 
 const directions = [
   {
     icon: Building,
-    title: 'FISAT Main Auditorium',
-    lines: ['Hormis Nagar, Mookkannoor', 'Angamaly, Kerala 683577'],
+    title: "FISAT Main Auditorium",
+    lines: ["Hormis Nagar, Mookkannoor", "Angamaly, Kerala 683577"],
   },
   {
     icon: Car,
-    title: 'By Road',
-    lines: ['25 km from Cochin International Airport', '15 km from Aluva · Parking available'],
+    title: "By Road",
+    lines: [
+      "25 km from Cochin International Airport",
+      "15 km from Aluva · Parking available",
+    ],
   },
   {
     icon: Train,
-    title: 'By Rail',
-    lines: ['Angamaly Station — 5 km', 'Aluva Metro — 12 km · Shuttle available'],
+    title: "By Rail",
+    lines: [
+      "Angamaly Station — 5 km",
+      "Aluva Metro — 12 km · Shuttle available",
+    ],
   },
 ];
 
@@ -50,7 +56,7 @@ export function Venue() {
             className="rounded-xl sm:rounded-2xl overflow-hidden aspect-16/10"
           >
             <ImageWithFallback
-              src="https://images.unsplash.com/photo-1664273891579-22f28332f3c4?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxjb2xsZWdlJTIwY2FtcHVzJTIwYnVpbGRpbmclMjBtb2Rlcm58ZW58MXx8fHwxNzcwNjI3Nzc1fDA&ixlib=rb-4.1.0&q=80&w=1080"
+              src="/fisatimg.webp"
               alt="FISAT Campus"
               className="w-full h-full object-cover"
             />
@@ -74,7 +80,10 @@ export function Venue() {
                     {d.title}
                   </h3>
                   {d.lines.map((line, j) => (
-                    <p key={j} className="text-xs sm:text-sm text-white/40 leading-relaxed">
+                    <p
+                      key={j}
+                      className="text-xs sm:text-sm text-white/40 leading-relaxed"
+                    >
                       {line}
                     </p>
                   ))}
@@ -83,7 +92,7 @@ export function Venue() {
             ))}
 
             <a
-              href="https://maps.google.com"
+              href="https://maps.app.goo.gl/YTTn3ztVBvX5U4vT8"
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex items-center gap-2 text-sm text-[#FF2B06] hover:text-[#ff5535] transition-colors duration-200 mt-2"

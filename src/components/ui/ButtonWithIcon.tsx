@@ -4,7 +4,7 @@ import { ArrowUpRight } from "lucide-react";
 const ButtonWithIconDemo = () => {
   return (
     <Button
-      onClick={() => window.open("https://youtube.com")}
+      onClick={() => window.open("https://tedxadmin.vercel.app/")}
       className="relative cursor-pointer bg-[#ed0028] hover:bg-[#df0126] text-sm font-medium rounded-full h-12 p-1 ps-6 pe-14 group transition-all duration-500 hover:ps-14 hover:pe-6 w-fit overflow-hidden"
     >
       <span className="relative z-10 transition-all duration-500">

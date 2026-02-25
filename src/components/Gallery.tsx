@@ -27,7 +27,7 @@ const images = [
 
 export function Gallery() {
   return (
-    <section className="py-24 sm:py-32 bg-[#0f0f0f]">
+    <section id="gallery" className="py-24 sm:py-32 bg-[#0f0f0f]">
       <div className="max-w-7xl mx-auto px-5 sm:px-8">
         <motion.div
           initial={{ opacity: 0, y: 16 }}

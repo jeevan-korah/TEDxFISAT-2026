@@ -6,8 +6,8 @@ import logo from "../../public/logo-white.png";
 const navLinks = [
   { label: "About", href: "about" },
   { label: "Speakers", href: "speakers" },
-  { label: "Schedule", href: "schedule" },
   { label: "Venue", href: "venue" },
+  { label: "Gallery", href: "gallery" },
 ];
 
 export function Header() {
@@ -67,7 +67,7 @@ export function Header() {
                 </button>
               ))}
               <button
-                onClick={() => scrollTo("register")}
+                onClick={() => scrollTo("cta")}
                 className="ml-3 px-5 py-2 text-sm bg-[#ed0028] hover:bg-[#e02505] text-white rounded-lg transition-colors duration-200 font-medium"
               >
                 Get Tickets
@@ -134,7 +134,7 @@ export function Header() {
                 </motion.button>
               ))}
               <motion.button
-                onClick={() => scrollTo("register")}
+                onClick={() => scrollTo("cta")}
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, y: 10 }}

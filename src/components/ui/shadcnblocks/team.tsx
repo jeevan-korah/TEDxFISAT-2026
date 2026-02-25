@@ -117,6 +117,9 @@ const Team = () => {
               className="max-w-xl mx-auto flex flex-col items-center justify-center text-center gap-4"
             >
               <div className="flex flex-col items-center justify-center gap-3">
+                <span className="text-xs tracking-[0.15em] uppercase text-[#FF2B06] mb-1 block">
+                  Speakers
+                </span>
                 <h2 className="text-3xl md:text-5xl font-semibold text-accent">
                   Previous Speakers
                 </h2>

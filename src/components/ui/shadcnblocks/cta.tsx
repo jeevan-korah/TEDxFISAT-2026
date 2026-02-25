@@ -19,7 +19,7 @@ const CTA = ({ className }: CTAProps) => {
   };
 
   return (
-    <section>
+    <section id="cta">
       <div className="sm:py-20 py-8 bg-[#0a0a0a] relative overflow-hidden">
         {/* Gradient blobs */}
         <div className="absolute top-1/4 left-1/4 w-96 h-96 bg-[#FF2B06]/10 rounded-full blur-3xl" />
