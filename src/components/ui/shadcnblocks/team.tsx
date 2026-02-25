@@ -151,7 +151,7 @@ const Team = () => {
                         alt="team-img"
                         height={325}
                         width={270}
-                        className="w-full h-full object-cover"
+                        className="w-full h-full object-cover grayscale"
                       />
 
                       {/* Tap hint - only shown on mobile when scrolling */}

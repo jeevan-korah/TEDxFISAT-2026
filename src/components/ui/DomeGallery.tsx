@@ -109,11 +109,6 @@ function buildItems(pool: ImageItem[], seg: number): ItemDef[] {
   if (pool.length === 0) {
     return coords.map((c) => ({ ...c, src: "", alt: "" }));
   }
-  if (pool.length > totalSlots) {
-    console.warn(
-      `[DomeGallery] Provided image count (${pool.length}) exceeds available tiles (${totalSlots}). Some images will not be shown.`,
-    );
-  }
 
   const normalizedImages = pool.map((image) => {
     if (typeof image === "string") {
@@ -122,18 +117,31 @@ function buildItems(pool: ImageItem[], seg: number): ItemDef[] {
     return { src: image.src || "", alt: image.alt || "" };
   });
 
-  const usedImages = Array.from(
-    { length: totalSlots },
-    (_, i) => normalizedImages[i % normalizedImages.length],
-  );
+  // Create shuffled array with better distribution
+  const usedImages: typeof normalizedImages = [];
+  const repetitions = Math.ceil(totalSlots / normalizedImages.length);
 
-  for (let i = 1; i < usedImages.length; i++) {
-    if (usedImages[i].src === usedImages[i - 1].src) {
-      for (let j = i + 1; j < usedImages.length; j++) {
-        if (usedImages[j].src !== usedImages[i].src) {
-          const tmp = usedImages[i];
-          usedImages[i] = usedImages[j];
-          usedImages[j] = tmp;
+  for (let rep = 0; rep < repetitions; rep++) {
+    // Shuffle each repetition independently
+    const shuffled = [...normalizedImages].sort(() => Math.random() - 0.5);
+    usedImages.push(...shuffled);
+  }
+
+  // Trim to exact slot count and final shuffle
+  const finalImages = usedImages
+    .slice(0, totalSlots)
+    .sort(() => Math.random() - 0.5);
+
+  // Ensure no adjacent duplicates
+  for (let i = 1; i < finalImages.length; i++) {
+    if (finalImages[i].src === finalImages[i - 1].src) {
+      // Find a different image to swap with
+      for (let j = i + 1; j < finalImages.length; j++) {
+        if (
+          finalImages[j].src !== finalImages[i].src &&
+          finalImages[j].src !== finalImages[i - 1].src
+        ) {
+          [finalImages[i], finalImages[j]] = [finalImages[j], finalImages[i]];
           break;
         }
       }
@@ -142,8 +150,8 @@ function buildItems(pool: ImageItem[], seg: number): ItemDef[] {
 
   return coords.map((c, i) => ({
     ...c,
-    src: usedImages[i].src,
-    alt: usedImages[i].alt,
+    src: finalImages[i].src,
+    alt: finalImages[i].alt,
   }));
 }
 
