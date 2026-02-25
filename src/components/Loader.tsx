@@ -50,3 +50,38 @@ export function Loader({ onComplete }: { onComplete: () => void }) {
     </motion.div>
   );
 }
+
+// import { useState } from "react";
+// import { motion } from "motion/react";
+
+// interface LoaderProps {
+//   onComplete: () => void;
+// }
+
+// export function Loader({ onComplete }: LoaderProps) {
+//   const [isReady, setIsReady] = useState(false);
+
+//   return (
+//     <motion.div
+//       className="fixed inset-0 bg-black z-50 flex items-center justify-center"
+//       initial={{ opacity: 1 }}
+//       animate={{ opacity: isReady ? 1 : 0 }}
+//       exit={{ opacity: 0 }}
+//       transition={{ duration: 0.3 }}
+//     >
+//       <video
+//         autoPlay
+//         muted
+//         playsInline
+//         preload="auto"
+//         onLoadedData={() => setIsReady(true)}
+//         onEnded={onComplete}
+//         className={`w-48 h-auto transition-opacity duration-300 ${
+//           isReady ? "opacity-100" : "opacity-0"
+//         }`}
+//       >
+//         <source src="/loaderani.webm" type="video/webm" />
+//       </video>
+//     </motion.div>
+//   );
+// }

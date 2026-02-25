@@ -232,8 +232,8 @@ export function Hero() {
       {/* Background layers */}
       <div className="absolute inset-0 w-100% h-100%">
         <Particles
-          particleColors={["#ffffff"]}
-          particleCount={200}
+          particleColors={["#ffd8d8"]}
+          particleCount={300}
           particleSpread={15}
           speed={0.02}
           particleBaseSize={100}
@@ -302,12 +302,12 @@ export function Hero() {
           ref={taglineRef}
           className="text-sm sm:text-base tracking-[0.2em] uppercase text-white/40 mb-8 sm:mb-10"
         >
-          Ideas Worth Spreading
+          {/* Ideas Worth Spreading */}
         </p>
 
         <h1
           ref={headlineRef}
-          className="text-[clamp(2rem,10vw,5rem)] leading-[1.05] tracking-tight text-white mb-6"
+          className="text-[clamp(2rem,10vw,5rem)] leading-[1.05] tracking-tight text-white mb-6 "
         >
           <span className="font-bold">The</span>{" "}
           <span className="font-bold">Paradox</span>{" "}
@@ -317,9 +317,9 @@ export function Hero() {
 
         <p
           ref={descRef}
-          className="text-md md:text-xl text-white/50 italic mx-auto leading-relaxed mb-10 sm:mb-12"
+          className="text-md md:text-xs  mx-auto font-mono leading-relaxed mb-10 sm:mb-12 tracking-[0.15em] uppercase text-[#FF2B06]"
         >
-          "Why More Is Less"
+          Why More Is Less
         </p>
 
         <div
@@ -328,12 +328,12 @@ export function Hero() {
         >
           <span className="flex items-center gap-2">
             <Calendar className="w-4 h-4 text-[#ed0028]" />
-            March 15, 2026
+            March 18, 2026
           </span>
           <span className="hidden sm:inline text-white/20">|</span>
           <span className="flex items-center gap-2">
             <MapPin className="w-4 h-4 text-[#ed0028]" />
-            FISAT Auditorium, Angamaly
+            FISAT, Angamaly
           </span>
         </div>
 

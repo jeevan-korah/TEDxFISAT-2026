@@ -1,7 +1,7 @@
 import { motion } from "motion/react";
 import { ImageWithFallback } from "./figma/ImageWithFallback";
 import { Linkedin, Twitter } from "lucide-react";
-import speakersimg from "../../public/speakers.webp";
+import speakersimg from "../../public/speakers.png";
 const speakers = [
   {
     name: "Dr. Priya Menon",
@@ -51,7 +51,7 @@ export function Speakers() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: "-80px" }}
           transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
-          className="text-center mb-14 sm:mb-20"
+          className="text-center mb-14 sm:mb-16"
         >
           <span className="text-xs tracking-[0.15em] uppercase text-[#FF2B06] mb-3 block">
             Speakers
@@ -126,9 +126,9 @@ export function Speakers() {
           whileInView={{ opacity: 1 }}
           viewport={{ once: true }}
           transition={{ duration: 0.5, delay: 0.3 }}
-          className="text-center text-sm text-white/30 mt-12"
+          className="text-center text-sm text-white/30 mt-4"
         >
-          More speakers will be announced soon.
+          Speakers will be announced soon.
         </motion.p>
       </div>
     </section>

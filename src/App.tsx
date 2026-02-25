@@ -11,6 +11,8 @@ import { Gallery } from "./components/Gallery";
 import { Register } from "./components/Register";
 import { Footer } from "./components/Footer";
 import { SpeakerShowcase } from "./components/SpeakerShowcase";
+import CTA from "./components/ui/shadcnblocks/cta";
+import Team from "./components/ui/shadcnblocks/team";
 
 export default function App() {
   const [isLoading, setIsLoading] = useState(true);
@@ -35,11 +37,13 @@ export default function App() {
           <Hero />
           <About />
           <Speakers />
-          <SpeakerShowcase />
-          <Schedule />
+          <Team />
+          {/* <SpeakerShowcase /> */}
+          {/* <Schedule /> */}
           <Venue />
           <Gallery />
-          <Register />
+          <CTA />
+          {/* <Register /> */}
         </main>
         <Footer />
       </div>
