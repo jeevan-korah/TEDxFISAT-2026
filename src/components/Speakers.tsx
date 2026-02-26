@@ -1,7 +1,6 @@
 import { motion } from "motion/react";
 import { ImageWithFallback } from "./figma/ImageWithFallback";
 import { Linkedin, Twitter } from "lucide-react";
-import speakersimg from "../../public/speakers.png";
 const speakers = [
   {
     name: "Dr. Priya Menon",
@@ -66,7 +65,7 @@ export function Speakers() {
 
         <div className="w-full max-w-5xl mx-auto">
           <img
-            src={speakersimg}
+            src="/speakers.png"
             alt="Speakers"
             className="w-full h-auto object-cover"
           />
@@ -120,7 +119,7 @@ export function Speakers() {
             </motion.div>
           ))}
         </div> */}
-
+        {/* 
         <motion.p
           initial={{ opacity: 0 }}
           whileInView={{ opacity: 1 }}
@@ -129,7 +128,7 @@ export function Speakers() {
           className="text-center text-sm text-white/30 mt-4"
         >
           Speakers will be announced soon.
-        </motion.p>
+        </motion.p> */}
       </div>
     </section>
   );

@@ -1,7 +1,6 @@
 import { useState, useEffect, useCallback } from "react";
 import { Menu, X } from "lucide-react";
 import { motion, AnimatePresence } from "motion/react";
-import logo from "../../public/logo-white.png";
 
 const navLinks = [
   { label: "About", href: "about" },
@@ -52,7 +51,11 @@ export function Header() {
           <div className="flex items-center justify-between h-16 sm:h-20">
             {/* Header's own logo — always present, separate from the hero splash logo */}
             <a href="#" className="relative z-50 shrink-0">
-              <img src={logo} alt="TEDxFISAT" className="h-8 sm:h-10 w-auto" />
+              <img
+                src="/logo-white.png"
+                alt="TEDxFISAT"
+                className="h-8 sm:h-10 w-auto"
+              />
             </a>
 
             {/* Desktop Navigation */}

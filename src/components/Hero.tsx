@@ -3,9 +3,10 @@ import { Calendar, MapPin, ArrowDown } from "lucide-react";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import ButtonWithIconDemo from "./ui/ButtonWithIcon";
-import logo from "../../public/logo-white.png";
 import Particles from "./ui/Particles";
 import Galaxy from "./ui/Galaxy";
+import { AnimatedGridPattern } from "./ui/shadcnblocks/AnimatedGridPatternDemo";
+import { cn } from "../lib/utils";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -227,10 +228,20 @@ export function Hero() {
     <section
       ref={sectionRef}
       className="relative min-h-svh flex items-center justify-center overflow-hidden bg-black bg-cover bg-center"
-      style={{ backgroundImage: "url('/tedxbg.webp')" }}
+      // style={{ backgroundImage: "url('/tedxbg.webp')" }}
     >
       {/* Background layers */}
       <div className="absolute inset-0 w-100% h-100%">
+        <AnimatedGridPattern
+          numSquares={30}
+          maxOpacity={0.1}
+          duration={3}
+          repeatDelay={1}
+          className={cn(
+            "mask-[radial-gradient(500px_circle_at_center,white,transparent)]",
+            "inset-x-0 inset-y-[-30%] h-[150%] skew-y-12",
+          )}
+        />
         <Particles
           particleColors={["#ffd8d8"]}
           particleCount={300}
@@ -259,7 +270,7 @@ export function Hero() {
         /> */}
       </div>
 
-      <div className="absolute inset-0 bg-gradient-to-b from-black/70 via-[#0a0a0a]/80 to-black/60" />
+      <div className="absolute inset-0 bg-linear-to-b from-black/70 via-[#0a0a0a]/80 to-black/60" />
       <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(255,43,6,0.08)_0%,transparent_70%)]" />
 
       {/* Grain */}
@@ -276,7 +287,7 @@ export function Hero() {
       */}
       <img
         ref={splashLogoRef}
-        src={logo}
+        src="/logo-white.png"
         alt="TEDxFISAT"
         className="pointer-events-none select-none"
         style={{ width: "clamp(280px, 70vw, 680px)" }}
@@ -291,7 +302,7 @@ export function Hero() {
         */}
         <img
           ref={logoAnchorRef}
-          src={logo}
+          src="/logo-white.png"
           alt=""
           aria-hidden="true"
           className="h-12 sm:h-16 md:h-20 w-auto mx-auto mb-6"

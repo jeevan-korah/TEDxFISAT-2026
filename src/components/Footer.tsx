@@ -11,8 +11,8 @@ const socials = [
 const links = [
   { label: "About", href: "#about" },
   { label: "Speakers", href: "#speakers" },
-  { label: "Schedule", href: "#schedule" },
   { label: "Venue", href: "#venue" },
+  { label: "Gallery", href: "#gallery" },
 ];
 
 export function Footer() {
@@ -59,7 +59,7 @@ export function Footer() {
               className="flex items-center gap-2 text-sm text-white/40 hover:text-white transition-colors duration-200 mb-3"
             >
               <Mail className="w-3.5 h-3.5" />
-              info@tedxfisat.com
+              tedxfisat25@gmail.com
             </a>
             <p className="text-sm text-white/30 leading-relaxed">
               FISAT Campus, Angamaly

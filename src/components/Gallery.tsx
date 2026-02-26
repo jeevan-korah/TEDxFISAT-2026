@@ -45,7 +45,7 @@ export function Gallery() {
             </h2>
           </div>
           <p className="text-sm text-white/35 max-w-xs">
-            Glimpses from past events and our vibrant community.
+            {/* Glimpses from past events and our vibrant community. */}
           </p>
         </motion.div>
 

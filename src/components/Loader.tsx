@@ -1,6 +1,5 @@
 import { useEffect, useState } from "react";
 import { motion } from "motion/react";
-import logo from "../../public/logo-white.png";
 
 export function Loader({ onComplete }: { onComplete: () => void }) {
   const [progress, setProgress] = useState(0);
@@ -29,7 +28,7 @@ export function Loader({ onComplete }: { onComplete: () => void }) {
     >
       <div className="flex flex-col items-center">
         <motion.img
-          src={logo}
+          src="/logo-white.png"
           alt="TEDxFISAT"
           className="h-10 sm:h-14 w-auto mb-8"
           initial={{ opacity: 0, y: 8 }}
