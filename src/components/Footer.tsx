@@ -1,11 +1,26 @@
-import { Instagram, Twitter, Linkedin, Youtube, Mail } from "lucide-react";
+import {
+  Instagram,
+  Twitter,
+  Linkedin,
+  Youtube,
+  Mail,
+  Phone,
+} from "lucide-react";
 import logo from "../../public/logo-white.png";
 
 const socials = [
-  { icon: Instagram, href: "#", label: "Instagram" },
-  { icon: Twitter, href: "#", label: "Twitter" },
-  { icon: Linkedin, href: "#", label: "LinkedIn" },
-  { icon: Youtube, href: "#", label: "YouTube" },
+  {
+    icon: Instagram,
+    href: "https://www.instagram.com/tedxfisat26",
+    label: "Instagram",
+  },
+  // { icon: Twitter, href: "#", label: "Twitter" },
+  {
+    icon: Linkedin,
+    href: "https://www.linkedin.com/company/tedxfisat/",
+    label: "LinkedIn",
+  },
+  // { icon: Youtube, href: "#", label: "YouTube" },
 ];
 
 const links = [
@@ -55,11 +70,18 @@ export function Footer() {
               Contact
             </h4>
             <a
-              href="mailto:info@tedxfisat.com"
+              href="mailto:tedxfisat25@gmail.com"
               className="flex items-center gap-2 text-sm text-white/40 hover:text-white transition-colors duration-200 mb-3"
             >
               <Mail className="w-3.5 h-3.5" />
               tedxfisat25@gmail.com
+            </a>
+            <a
+              href="tel: +91 9495120864"
+              className="flex items-center gap-2 text-sm text-white/40 hover:text-white transition-colors duration-200 mb-3"
+            >
+              <Phone className="w-3.5 h-3.5" />
+              +91 9495120864
             </a>
             <p className="text-sm text-white/30 leading-relaxed">
               FISAT Campus, Angamaly
