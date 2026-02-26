@@ -195,7 +195,7 @@ const Team = () => {
                       <h3 className="text-xl font-medium text-accent">
                         {value.name}
                       </h3>
-                      <p className="text-sm font-normal text-muted-foreground">
+                      <p className="text-sm font-normal text-[#ed0028]/90">
                         {value.role}
                       </p>
                     </div>

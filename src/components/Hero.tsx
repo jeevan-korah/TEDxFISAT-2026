@@ -4,7 +4,6 @@ import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import ButtonWithIconDemo from "./ui/ButtonWithIcon";
 import Particles from "./ui/Particles";
-import Galaxy from "./ui/Galaxy";
 import { AnimatedGridPattern } from "./ui/shadcnblocks/AnimatedGridPatternDemo";
 import { cn } from "../lib/utils";
 
@@ -254,20 +253,6 @@ export function Hero() {
           pixelRatio={1}
           className="w-100% h-100%"
         />
-        {/* <Galaxy
-          mouseRepulsion
-          mouseInteraction
-          density={1}
-          glowIntensity={0.1}
-          saturation={0}
-          hueShift={50}
-          twinkleIntensity={0.1}
-          rotationSpeed={0.1}
-          repulsionStrength={2}
-          autoCenterRepulsion={0}
-          starSpeed={0.5}
-          speed={1}
-        /> */}
       </div>
 
       <div className="absolute inset-0 bg-linear-to-b from-black/70 via-[#0a0a0a]/80 to-black/60" />
@@ -328,9 +313,10 @@ export function Hero() {
 
         <p
           ref={descRef}
-          className="text-md md:text-xs  mx-auto font-mono leading-relaxed mb-10 sm:mb-12 tracking-[0.15em] uppercase text-[#FF2B06]"
+          className="text-base sm:text-md text-white/50 max-w-xl mx-auto leading-relaxed mb-10 sm:mb-12"
         >
-          Why More Is Less
+          In a generation that can do anything, the real question is: What will
+          you choose — and why?
         </p>
 
         <div
