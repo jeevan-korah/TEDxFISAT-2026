@@ -80,12 +80,13 @@ export function About() {
 
         {/* TEDx + TEDxFISAT — asymmetric editorial layout */}
         <div className="relative mb-28 sm:mb-36">
-          <div className="grid lg:grid-cols-2 gap-12 lg:gap-16">
+          <div className="grid lg:grid-cols-2 gap-12 lg:gap-16 max-w-4xl mx-auto text-center items-stretch">
             <motion.div
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: "-80px" }}
               transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
+              className="flex flex-col"
             >
               <span className="text-[10px] tracking-[0.3em] uppercase text-[#FF2B06]/60 mb-4 block">
                 TEDx
@@ -104,6 +105,7 @@ export function About() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: "-80px" }}
               transition={{ duration: 0.8, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
+              className="flex flex-col justify-center"
             >
               <span className="text-[10px] tracking-[0.3em] uppercase text-[#FF2B06]/60 mb-4 block">
                 TEDxFISAT
@@ -121,7 +123,7 @@ export function About() {
         </div>
 
         {/* Pillars — inline flowing list */}
-        <div className="mb-28 sm:mb-36">
+        <div className="mb-28 sm:mb-36 max-w-4xl mx-auto text-center">
           <motion.div
             initial={{ opacity: 0 }}
             whileInView={{ opacity: 1 }}
@@ -141,14 +143,14 @@ export function About() {
                 className="group relative"
               >
                 {/* Top accent line per item */}
-                <div className="hidden sm:block h-px w-full mb-8">
+                <div className="hidden sm:block h-px w-full mb-8 flex justify-center">
                   <div
-                    className="h-full bg-[#FF2B06]/30 group-hover:bg-[#FF2B06] transition-colors duration-700"
+                    className="h-full bg-[#FF2B06]/30 group-hover:bg-[#FF2B06] transition-colors duration-700 mx-auto"
                     style={{ width: "40px" }}
                   />
                 </div>
 
-                <div className="sm:pr-8">
+                <div className="sm:px-4">
                   <h3 className="text-sm sm:text-base lg:text-lg text-white/70 font-medium tracking-wide mb-2.5 group-hover:text-white transition-colors duration-500">
                     {item.title}
                   </h3>
@@ -170,7 +172,7 @@ export function About() {
           className="h-px w-full bg-gradient-to-r from-white/[0.08] via-white/[0.04] to-transparent mb-12 sm:mb-16"
         />
 
-        <div className="flex flex-col sm:flex-row sm:items-baseline gap-10 sm:gap-4">
+        <div className="flex flex-col sm:flex-row sm:items-baseline sm:justify-center gap-10 sm:gap-12 text-center max-w-4xl mx-auto">
           {stats.map((stat, i) => (
             <motion.div
               key={stat.label}
