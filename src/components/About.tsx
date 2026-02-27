@@ -42,36 +42,75 @@ export function About() {
       <div className="absolute top-0 right-0 w-1/3 h-full bg-linear-to-l from-[#FF2B06]/3 to-transparent pointer-events-none" />
 
       <div className="max-w-7xl mx-auto px-5 sm:px-8">
-        {/* Section intro — left-aligned, not centered */}
-        <div className="grid lg:grid-cols-[1fr_1.2fr] gap-12 lg:gap-20 mb-20 sm:mb-24">
-          <motion.div
-            initial={{ opacity: 0, x: -20 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true, margin: "-80px" }}
-            transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
-          >
-            <span className="text-xs tracking-[0.15em] uppercase text-[#FF2B06] mb-4 block">
-              About TEDxFISAT
+        {/* Section intro — centered */}
+        <motion.div
+          initial={{ opacity: 0, y: -20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, margin: "-80px" }}
+          transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
+          className="text-center mb-16 sm:mb-20"
+        >
+          <span className="text-xs tracking-[0.15em] uppercase text-[#FF2B06] mb-4 block">
+            Ideas Worth Spreading
+          </span>
+          <h2 className="text-3xl sm:text-4xl lg:text-5xl text-white font-bold leading-tight">
+            The Paradox
+            <br />
+            <span className="text-white/60 font-light italic">of Choice</span>
+          </h2>
+          <p className="text-sm sm:text-base text-white/70 leading-relaxed mt-5 max-w-2xl mx-auto">
+            TEDxFISAT 2026 brings together inspiring ideas, diverse
+            perspectives, and meaningful conversations that encourage
+            individuals to think differently and act with purpose.
+          </p>
+          <div className="flex flex-col sm:flex-row items-center justify-center gap-2 sm:gap-6 mt-5 text-xs sm:text-sm text-white/60">
+            <span>
+              <span className="text-[#FF2B06] font-medium">Date:</span>{" "}
+              March 18, 2026
             </span>
-            <h2 className="text-3xl sm:text-4xl lg:text-5xl text-white font-bold leading-tight">
-              The Paradox
-              <br />
-              <span className="text-white/40 font-light italic">of Choice</span>
-            </h2>
-          </motion.div>
+            <span>
+              <span className="text-[#FF2B06] font-medium">Venue:</span>{" "}
+              Federal Institute of Science and Technology (FISAT)
+            </span>
+          </div>
+        </motion.div>
 
+        {/* About TEDx & TEDxFISAT — centered two-column */}
+        <div className="grid md:grid-cols-2 gap-10 md:gap-16 mb-20 sm:mb-24 text-center">
           <motion.div
             initial={{ opacity: 0, y: 16 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: "-80px" }}
             transition={{ duration: 0.6, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
-            className="flex items-end"
           >
-            <p className="text-base sm:text-lg text-white/50 leading-relaxed max-w-xl">
-              TEDxFISAT is an independently organized TED event bringing
-              together thinkers, innovators, and dreamers. Our theme explores
-              how we can transcend limitations and create meaningful impact — in
-              technology, culture, and the human experience.
+            <h3 className="text-sm sm:text-base text-[#FF2B06] font-medium mb-3 uppercase tracking-wide">
+              About TEDx
+            </h3>
+            <p className="text-base sm:text-lg text-white/70 leading-relaxed max-w-xl mx-auto">
+              TEDx is a global initiative created in the spirit of TED's
+              mission — Ideas Worth Spreading. TEDx events are independently
+              organized programs designed to bring communities together through
+              powerful talks and shared experiences that inspire learning,
+              dialogue, and innovation.
+            </p>
+          </motion.div>
+          <motion.div
+            initial={{ opacity: 0, y: 16 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, margin: "-80px" }}
+            transition={{ duration: 0.6, delay: 0.2, ease: [0.22, 1, 0.36, 1] }}
+          >
+            <h3 className="text-sm sm:text-base text-[#FF2B06] font-medium mb-3 uppercase tracking-wide">
+              About TEDxFISAT
+            </h3>
+            <p className="text-base sm:text-lg text-white/70 leading-relaxed max-w-xl mx-auto">
+              TEDxFISAT is an independently organized TEDx event hosted at the
+              Federal Institute of Science and Technology. The platform
+              connects thinkers, innovators, artists, and change makers who
+              share ideas capable of inspiring curiosity and positive change.
+              Over the years, TEDxFISAT has evolved into a space where ideas
+              extend beyond the stage, encouraging conversations that
+              influence individuals and communities alike.
             </p>
           </motion.div>
         </div>
@@ -93,7 +132,7 @@ export function About() {
               <h3 className="text-sm sm:text-base text-white font-medium mb-1.5">
                 {item.title}
               </h3>
-              <p className="text-xs sm:text-sm text-white/40 leading-relaxed">
+              <p className="text-xs sm:text-sm text-white/60 leading-relaxed">
                 {item.description}
               </p>
             </motion.div>
@@ -116,7 +155,7 @@ export function About() {
               <span className="text-3xl sm:text-4xl lg:text-5xl font-bold text-[#FF2B06] tabular-nums">
                 {stat.value}
               </span>
-              <span className="text-xs sm:text-sm text-white/40 mt-1">
+              <span className="text-xs sm:text-sm text-white/60 mt-1">
                 {stat.label}
               </span>
               {i < stats.length - 1 && (
