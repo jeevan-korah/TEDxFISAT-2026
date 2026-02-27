@@ -195,7 +195,7 @@
 //                 </motion.div>
 //                 {index !== speakers.length - 1 && (
 //                   <div className="mt-16">
-//                     <div className="h-px w-full bg-gradient-to-r from-transparent via-white/10 to-transparent" />
+//                     <div className="h-px w-full bg-linear-to-r from-transparent via-white/10 to-transparent" />
 //                   </div>
 //                 )}
 //               </div>
@@ -210,7 +210,8 @@
 import React, { useEffect, useRef } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import AkhilSreekumar from "../../public/speakers/AkhilSreekumar.png";
+
+const AkhilSreekumar = "/speakers/AkhilSreekumar.png";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -460,12 +461,12 @@ export const SpeakerShowcase: React.FC = () => {
                   }`}
                 >
                   {/* Image */}
-                  <div className="flex-shrink-0 speaker-image w-full md:w-auto">
+                  <div className="shrink-0 speaker-image w-full md:w-auto">
                     <div className="relative rounded-lg overflow-hidden ">
                       <img
                         src={`${speaker.image}?auto=format&fit=crop&w=500&q=80`}
                         alt={speaker.name}
-                        className="w-full sm:w-[220px] h-[220px] sm:h-[260px] object-cover hover:grayscale-0 transition duration-500"
+                        className="w-full sm:w-55 h-55 sm:h-65 object-cover hover:grayscale-0 transition duration-500"
                       />
                     </div>
                   </div>
@@ -507,7 +508,7 @@ export const SpeakerShowcase: React.FC = () => {
 
                 {index !== speakers.length - 1 && (
                   <div className="mt-16">
-                    <div className="h-px w-full bg-gradient-to-r from-transparent via-white/10 to-transparent" />
+                    <div className="h-px w-full bg-linear-to-r from-transparent via-white/10 to-transparent" />
                   </div>
                 )}
               </div>

@@ -53,7 +53,7 @@ export function Schedule() {
                   }`}
                 />
                 {i < schedule.length - 1 && (
-                  <div className="w-px flex-1 bg-white/[0.06] my-1" />
+                  <div className="w-px flex-1 bg-white/6 my-1" />
                 )}
               </div>
 
@@ -71,7 +71,7 @@ export function Schedule() {
                     {item.title}
                   </h3>
                 </div>
-                <p className="text-xs sm:text-sm text-white/30 pl-[3.75rem] sm:ml-0 sm:pl-[3.75rem]">
+                <p className="text-xs sm:text-sm text-white/30 pl-15 sm:ml-0 sm:pl-15">
                   {item.desc}
                 </p>
               </div>

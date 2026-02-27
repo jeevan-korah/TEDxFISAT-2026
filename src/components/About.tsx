@@ -86,7 +86,7 @@ export function About() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: "-80px" }}
               transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
-              className="flex flex-col p-6 sm:p-8 bg-white/[0.01] rounded-xl min-h-[200px]"
+              className="flex flex-col p-6 sm:p-8 bg-white/1 rounded-xl min-h-50"
             >
               <span className="text-[10px] tracking-[0.3em] uppercase text-[#FF2B06]/60 mb-4 block">
                 TEDx
@@ -105,7 +105,7 @@ export function About() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: "-80px" }}
               transition={{ duration: 0.8, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
-              className="flex flex-col p-6 sm:p-8 bg-white/[0.01] rounded-xl min-h-[200px]"
+              className="flex flex-col p-6 sm:p-8 bg-white/1 rounded-xl min-h-50"
             >
               <span className="text-[10px] tracking-[0.3em] uppercase text-[#FF2B06]/60 mb-4 block">
                 TEDxFISAT
@@ -129,7 +129,7 @@ export function About() {
             whileInView={{ opacity: 1 }}
             viewport={{ once: true }}
             transition={{ duration: 0.6 }}
-            className="h-px w-full bg-gradient-to-r from-white/[0.08] via-white/[0.04] to-transparent mb-12 sm:mb-16"
+            className="h-px w-full bg-linear-to-r from-white/8 via-white/4 to-transparent mb-12 sm:mb-16"
           />
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-y-10 sm:gap-y-0 gap-x-0">
@@ -143,7 +143,7 @@ export function About() {
                 className="group relative"
               >
                 {/* Top accent line per item */}
-                <div className="hidden sm:block h-px w-full mb-8 flex justify-center">
+                <div className="hidden sm:flex h-px w-full mb-8 justify-center">
                   <div
                     className="h-full bg-[#FF2B06]/30 mx-auto"
                     style={{ width: "40px" }}
@@ -169,7 +169,7 @@ export function About() {
           whileInView={{ opacity: 1 }}
           viewport={{ once: true }}
           transition={{ duration: 0.6 }}
-          className="h-px w-full bg-gradient-to-r from-white/[0.08] via-white/[0.04] to-transparent mb-12 sm:mb-16"
+          className="h-px w-full bg-linear-to-r from-white/8 via-white/4 to-transparent mb-12 sm:mb-16"
         />
 
         <div className="flex flex-col sm:flex-row sm:items-baseline sm:justify-center gap-10 sm:gap-12 text-center max-w-4xl mx-auto">

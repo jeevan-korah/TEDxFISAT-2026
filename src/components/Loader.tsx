@@ -37,7 +37,7 @@ export function Loader({ onComplete }: { onComplete: () => void }) {
         />
 
         {/* Minimal progress bar */}
-        <div className="w-32 h-[2px] bg-white/10 rounded-full overflow-hidden">
+        <div className="w-32 h-0.5 bg-white/10 rounded-full overflow-hidden">
           <motion.div
             className="h-full bg-[#FF2B06] rounded-full"
             initial={{ width: 0 }}

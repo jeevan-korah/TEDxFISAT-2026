@@ -43,7 +43,7 @@ export function Header() {
       <header
         className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 ease-out ${
           isScrolled
-            ? "bg-white/[0.02] backdrop-blur-xl shadow-[0_1px_0_rgba(255,255,255,0.08),0_8px_32px_rgba(0,0,0,0.4)]"
+            ? "bg-white/2 backdrop-blur-xl shadow-[0_1px_0_rgba(255,255,255,0.08),0_8px_32px_rgba(0,0,0,0.4)]"
             : "bg-transparent"
         }`}
         style={{
@@ -55,7 +55,7 @@ export function Header() {
       >
         {/* Top border gradient */}
         {isScrolled && (
-          <div className="absolute top-0 left-0 right-0 h-[1px] bg-gradient-to-r from-transparent via-white/20 to-transparent" />
+          <div className="absolute top-0 left-0 right-0 h-px bg-linear-to-r from-transparent via-white/20 to-transparent" />
         )}
 
         <div className="max-w-7xl mx-auto px-5 sm:px-8">
@@ -78,7 +78,7 @@ export function Header() {
                   className="relative px-4 py-2 text-sm text-white/80 hover:text-white transition-all duration-200 rounded-lg overflow-hidden group cursor-pointer"
                 >
                   {/* Glassmorphic hover effect */}
-                  <span className="absolute inset-0 bg-white/0 group-hover:bg-white/[0.08] backdrop-blur-sm transition-all duration-200 rounded-lg" />
+                  <span className="absolute inset-0 bg-white/0 group-hover:bg-white/8 backdrop-blur-sm transition-all duration-200 rounded-lg" />
                   <span className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-200 rounded-lg shadow-[inset_0_1px_0_rgba(255,255,255,0.1)]" />
                   <span className="relative z-10">{link.label}</span>
                 </button>
@@ -88,7 +88,7 @@ export function Header() {
                 className="relative ml-3 px-5 py-2 text-sm text-white rounded-lg font-medium overflow-hidden group cursor-pointer"
               >
                 {/* Glassmorphic button background */}
-                <span className="absolute inset-0 bg-gradient-to-br from-[#ed0028] to-[#c00020] group-hover:from-[#e02505] group-hover:to-[#b00018] transition-all duration-200" />
+                <span className="absolute inset-0 bg-linear-to-br from-[#ed0028] to-[#c00020] group-hover:from-[#e02505] group-hover:to-[#b00018] transition-all duration-200" />
                 <span className="absolute inset-0 bg-white/10 backdrop-blur-sm" />
                 <span className="absolute inset-0 shadow-[inset_0_1px_0_rgba(255,255,255,0.2),inset_0_-1px_0_rgba(0,0,0,0.2)]" />
                 <span className="relative z-10 drop-shadow-[0_1px_2px_rgba(0,0,0,0.3)]">
@@ -155,11 +155,11 @@ export function Header() {
             />
 
             {/* Subtle gradient overlay for depth */}
-            <div className="absolute inset-0 bg-gradient-to-br from-white/[0.03] via-transparent to-white/[0.02]" />
+            <div className="absolute inset-0 bg-linear-to-br from-white/3 via-transparent to-white/2" />
 
             {/* Glass panel effect */}
             <motion.div
-              className="absolute inset-x-4 top-20 bottom-20 bg-white/[0.02] rounded-3xl shadow-[0_8px_32px_rgba(0,0,0,0.4),inset_0_1px_0_rgba(255,255,255,0.1)] border border-white/10"
+              className="absolute inset-x-4 top-20 bottom-20 bg-white/2 rounded-3xl shadow-[0_8px_32px_rgba(0,0,0,0.4),inset_0_1px_0_rgba(255,255,255,0.1)] border border-white/10"
               initial={{ scale: 0.95, opacity: 0 }}
               animate={{ scale: 1, opacity: 1 }}
               exit={{ scale: 0.95, opacity: 0 }}
@@ -183,7 +183,7 @@ export function Header() {
                   className="relative text-2xl text-white/90 hover:text-white py-3 px-6 transition-all duration-200 rounded-xl overflow-hidden group w-full max-w-xs text-center "
                 >
                   {/* Glassmorphic hover effect */}
-                  <span className="absolute inset-0 bg-white/0 group-hover:bg-white/[0.08] backdrop-blur-sm transition-all duration-200" />
+                  <span className="absolute inset-0 bg-white/0 group-hover:bg-white/8 backdrop-blur-sm transition-all duration-200" />
                   <span className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-200 shadow-[inset_0_1px_0_rgba(255,255,255,0.1)] rounded-xl" />
                   <span className="relative z-10 drop-shadow-[0_2px_8px_rgba(0,0,0,0.5)]">
                     {link.label}
@@ -204,7 +204,7 @@ export function Header() {
                 className="relative mt-4 px-8 py-3 text-white rounded-xl text-lg font-medium transition-all duration-200 overflow-hidden group w-full max-w-xs"
               >
                 {/* Glassmorphic button background */}
-                <span className="absolute inset-0 bg-gradient-to-br from-[#ed0028] to-[#c00020] group-hover:from-[#e02505] group-hover:to-[#b00018] transition-all duration-200" />
+                <span className="absolute inset-0 bg-linear-to-br from-[#ed0028] to-[#c00020] group-hover:from-[#e02505] group-hover:to-[#b00018] transition-all duration-200" />
                 <span className="absolute inset-0 bg-white/10 backdrop-blur-sm" />
                 <span className="absolute inset-0 shadow-[inset_0_1px_0_rgba(255,255,255,0.2),inset_0_-1px_0_rgba(0,0,0,0.2)]" />
                 <span className="relative z-10 drop-shadow-[0_1px_2px_rgba(0,0,0,0.3)]">

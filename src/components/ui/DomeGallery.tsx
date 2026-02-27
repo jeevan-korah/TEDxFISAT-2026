@@ -215,9 +215,12 @@ export default function DomeGallery({
   const lastDragEndAt = useRef(0);
 
   const scrollLockedRef = useRef(false);
+  const savedScrollY = useRef(0);
   const lockScroll = useCallback(() => {
     if (scrollLockedRef.current) return;
     scrollLockedRef.current = true;
+    savedScrollY.current = window.scrollY;
+    document.body.style.top = `-${savedScrollY.current}px`;
     document.body.classList.add("dg-scroll-lock");
   }, []);
   const unlockScroll = useCallback(() => {
@@ -225,6 +228,8 @@ export default function DomeGallery({
     if (rootRef.current?.getAttribute("data-enlarging") === "true") return;
     scrollLockedRef.current = false;
     document.body.classList.remove("dg-scroll-lock");
+    document.body.style.top = "";
+    window.scrollTo(0, savedScrollY.current);
   }, []);
 
   const items = useMemo(() => buildItems(images, segments), [images, segments]);
@@ -288,7 +293,6 @@ export default function DomeGallery({
       ) as HTMLElement;
       if (enlargedOverlay && frameRef.current && mainRef.current) {
         const frameR = frameRef.current.getBoundingClientRect();
-        const mainR = mainRef.current.getBoundingClientRect();
 
         const hasCustomSize = openedImageWidth && openedImageHeight;
         if (hasCustomSize) {
@@ -299,15 +303,15 @@ export default function DomeGallery({
           document.body.removeChild(tempDiv);
 
           const centeredLeft =
-            frameR.left - mainR.left + (frameR.width - tempRect.width) / 2;
+            frameR.left + (frameR.width - tempRect.width) / 2;
           const centeredTop =
-            frameR.top - mainR.top + (frameR.height - tempRect.height) / 2;
+            frameR.top + (frameR.height - tempRect.height) / 2;
 
           enlargedOverlay.style.left = `${centeredLeft}px`;
           enlargedOverlay.style.top = `${centeredTop}px`;
         } else {
-          enlargedOverlay.style.left = `${frameR.left - mainR.left}px`;
-          enlargedOverlay.style.top = `${frameR.top - mainR.top}px`;
+          enlargedOverlay.style.left = `${frameR.left}px`;
+          enlargedOverlay.style.top = `${frameR.top}px`;
           enlargedOverlay.style.width = `${frameR.width}px`;
           enlargedOverlay.style.height = `${frameR.height}px`;
         }
@@ -419,7 +423,7 @@ export default function DomeGallery({
 
         if (!movedRef.current) {
           const dist2 = dxTotal * dxTotal + dyTotal * dyTotal;
-          if (dist2 > 16) movedRef.current = true;
+          if (dist2 > 25) movedRef.current = true;
         }
 
         const nextX = clamp(
@@ -436,14 +440,13 @@ export default function DomeGallery({
         }
 
         if (last) {
-          draggingRef.current = false;
           let isTap = false;
 
           if (startPosRef.current) {
             const dx = evt.clientX - startPosRef.current.x;
             const dy = evt.clientY - startPosRef.current.y;
             const dist2 = dx * dx + dy * dy;
-            const TAP_THRESH_PX = pointerTypeRef.current === "touch" ? 10 : 6;
+            const TAP_THRESH_PX = pointerTypeRef.current === "touch" ? 15 : 8;
             if (dist2 <= TAP_THRESH_PX * TAP_THRESH_PX) {
               isTap = true;
             }
@@ -480,7 +483,11 @@ export default function DomeGallery({
             setTimeout(() => (cancelTapRef.current = false), 120);
           if (pointerTypeRef.current === "touch") unlockScroll();
           if (movedRef.current) lastDragEndAt.current = performance.now();
-          movedRef.current = false;
+          
+          setTimeout(() => {
+            movedRef.current = false;
+            draggingRef.current = false;
+          }, 10);
         }
       },
     },
@@ -608,6 +615,9 @@ export default function DomeGallery({
                   rootRef.current?.getAttribute("data-enlarging") !== "true"
                 ) {
                   document.body.classList.remove("dg-scroll-lock");
+                  document.body.style.top = "";
+                  window.scrollTo(0, savedScrollY.current);
+                  scrollLockedRef.current = false;
                 }
               }, 300);
             });
@@ -687,19 +697,16 @@ export default function DomeGallery({
     (el.style as any).zIndex = 0;
     const overlay = document.createElement("div");
     overlay.className = "enlarge";
-    overlay.style.cssText = `position:absolute; left:${frameR.left - mainR.left}px; top:${frameR.top - mainR.top}px; width:${frameR.width}px; height:${frameR.height}px; opacity:0; z-index:30; will-change:transform,opacity; transform-origin:top left; transition:transform ${enlargeTransitionMs}ms ease, opacity ${enlargeTransitionMs}ms ease; border-radius:${openedImageBorderRadius}; overflow:hidden; box-shadow:0 10px 30px rgba(0,0,0,.35);`;
+    overlay.style.cssText = `position:fixed; left:${frameR.left}px; top:${frameR.top}px; width:${frameR.width}px; height:${frameR.height}px; opacity:0; z-index:9999; will-change:transform,opacity; transform-origin:top left; transition:transform ${enlargeTransitionMs}ms ease, opacity ${enlargeTransitionMs}ms ease; border-radius:${openedImageBorderRadius}; overflow:hidden; box-shadow:0 10px 30px rgba(0,0,0,.35); background:#000;`;
     const rawSrc =
       parent.dataset.src ||
       (el.querySelector("img") as HTMLImageElement)?.src ||
       "";
-    const rawAlt =
-      parent.dataset.alt ||
-      (el.querySelector("img") as HTMLImageElement)?.alt ||
-      "";
     const img = document.createElement("img");
     img.src = rawSrc;
-    img.alt = rawAlt;
-    img.style.cssText = `width:100%; height:100%; object-fit:cover; filter:${grayscale ? "grayscale(1)" : "none"};`;
+    img.alt = "";
+    img.loading = "eager";
+    img.style.cssText = `width:100%; height:100%; object-fit:cover; filter:${grayscale ? "grayscale(1)" : "none"}; display:block;`;
     overlay.appendChild(img);
     viewerRef.current!.appendChild(overlay);
     const tx0 = tileR.left - frameR.left;
@@ -734,9 +741,9 @@ export default function DomeGallery({
         void overlay.offsetWidth;
         overlay.style.transition = `left ${enlargeTransitionMs}ms ease, top ${enlargeTransitionMs}ms ease, width ${enlargeTransitionMs}ms ease, height ${enlargeTransitionMs}ms ease`;
         const centeredLeft =
-          frameR.left - mainR.left + (frameR.width - newRect.width) / 2;
+          frameR.left + (frameR.width - newRect.width) / 2;
         const centeredTop =
-          frameR.top - mainR.top + (frameR.height - newRect.height) / 2;
+          frameR.top + (frameR.height - newRect.height) / 2;
         requestAnimationFrame(() => {
           overlay.style.left = `${centeredLeft}px`;
           overlay.style.top = `${centeredTop}px`;
@@ -758,6 +765,11 @@ export default function DomeGallery({
   useEffect(() => {
     return () => {
       document.body.classList.remove("dg-scroll-lock");
+      document.body.style.top = "";
+      if (scrollLockedRef.current) {
+        window.scrollTo(0, savedScrollY.current);
+        scrollLockedRef.current = false;
+      }
     };
   }, []);
 
@@ -824,10 +836,9 @@ export default function DomeGallery({
     
     body.dg-scroll-lock {
       position: fixed !important;
-      top: 0;
       left: 0;
+      right: 0;
       width: 100% !important;
-      height: 100% !important;
       overflow: hidden !important;
       touch-action: none !important;
       overscroll-behavior: contain !important;
@@ -908,11 +919,12 @@ export default function DomeGallery({
                     tabIndex={0}
                     aria-label={it.alt || "Open image"}
                     onClick={(e) => {
-                      if (draggingRef.current) return;
                       if (movedRef.current) return;
-                      if (performance.now() - lastDragEndAt.current < 80)
+                      if (performance.now() - lastDragEndAt.current < 100)
                         return;
                       if (openingRef.current) return;
+                      if (focusedElRef.current) return;
+                      e.stopPropagation();
                       openItemFromElement(e.currentTarget as HTMLElement);
                     }}
                     onPointerUp={(e) => {
@@ -920,11 +932,12 @@ export default function DomeGallery({
                         (e.nativeEvent as PointerEvent).pointerType !== "touch"
                       )
                         return;
-                      if (draggingRef.current) return;
                       if (movedRef.current) return;
-                      if (performance.now() - lastDragEndAt.current < 80)
+                      if (performance.now() - lastDragEndAt.current < 100)
                         return;
                       if (openingRef.current) return;
+                      if (focusedElRef.current) return;
+                      e.stopPropagation();
                       openItemFromElement(e.currentTarget as HTMLElement);
                     }}
                     style={{
@@ -950,14 +963,14 @@ export default function DomeGallery({
           </div>
 
           <div
-            className="absolute inset-0 m-auto z-[3] pointer-events-none"
+            className="absolute inset-0 m-auto z-3 pointer-events-none"
             style={{
               backgroundImage: `radial-gradient(rgba(235, 235, 235, 0) 65%, var(--overlay-blur-color, ${overlayBlurColor}) 100%)`,
             }}
           />
 
           <div
-            className="absolute inset-0 m-auto z-[3] pointer-events-none"
+            className="absolute inset-0 m-auto z-3 pointer-events-none"
             style={{
               WebkitMaskImage: `radial-gradient(rgba(235, 235, 235, 0) 70%, var(--overlay-blur-color, ${overlayBlurColor}) 90%)`,
               maskImage: `radial-gradient(rgba(235, 235, 235, 0) 70%, var(--overlay-blur-color, ${overlayBlurColor}) 90%)`,
@@ -966,13 +979,13 @@ export default function DomeGallery({
           />
 
           <div
-            className="absolute left-0 right-0 top-0 h-[120px] z-[5] pointer-events-none rotate-180"
+            className="absolute left-0 right-0 top-0 h-30 z-5 pointer-events-none rotate-180"
             style={{
               background: `linear-gradient(to bottom, transparent, var(--overlay-blur-color, ${overlayBlurColor}))`,
             }}
           />
           <div
-            className="absolute left-0 right-0 bottom-0 h-[120px] z-[5] pointer-events-none"
+            className="absolute left-0 right-0 bottom-0 h-30 z-5 pointer-events-none"
             style={{
               background: `linear-gradient(to bottom, transparent, var(--overlay-blur-color, ${overlayBlurColor}))`,
             }}
@@ -980,15 +993,15 @@ export default function DomeGallery({
 
           <div
             ref={viewerRef}
-            className="absolute inset-0 z-20 pointer-events-none flex items-center justify-center"
+            className="fixed inset-0 z-9999 pointer-events-none flex items-center justify-center"
             style={{ padding: "var(--viewer-pad)" }}
           >
             <div
               ref={scrimRef}
               className="scrim absolute inset-0 z-10 pointer-events-none opacity-0 transition-opacity duration-500"
               style={{
-                background: "rgba(0, 0, 0, 0.4)",
-                backdropFilter: "blur(3px)",
+                background: "rgba(0, 0, 0, 0.7)",
+                backdropFilter: "blur(6px)",
               }}
             />
             <div

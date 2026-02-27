@@ -78,33 +78,33 @@ const CTA = ({ className }: CTAProps) => {
 
   return (
     <section id="cta">
-      <div className="sm:py-20 py-8 bg-gradient-to-b from-[#0f0f0f] via-[#0a0a0a] to-[#000000] relative overflow-hidden">
+      <div className="sm:py-20 py-8 bg-linear-to-b from-[#0f0f0f] via-[#0a0a0a] to-[#000000] relative overflow-hidden">
         {/* Enhanced gradient blobs for glassmorphism */}
         <div className="absolute top-1/4 left-1/4 w-96 h-96 bg-[#FF2B06]/20 rounded-full blur-3xl animate-[pulse_4s_cubic-bezier(0.4,0,0.6,1)_infinite]" />
         <div className="absolute bottom-1/4 right-1/4 w-80 h-80 bg-[#FF2B06]/15 rounded-full blur-3xl" />
         <div className="absolute top-1/2 right-1/3 w-64 h-64 bg-[#FF2B06]/10 rounded-full blur-2xl" />
 
         {/* Additional ambient light */}
-        <div className="absolute inset-0 bg-gradient-to-b from-[#FF2B06]/3 via-transparent to-transparent" />
+        <div className="absolute inset-0 bg-linear-to-b from-[#FF2B06]/3 via-transparent to-transparent" />
 
         <div className="max-w-7xl mx-auto sm:px-16 px-4 relative z-10">
           <div
             ref={ref}
             className="relative overflow-hidden min-h-96 flex items-center justify-center px-6 rounded-3xl
-                       backdrop-blur-xl bg-white/[0.02] 
+                       backdrop-blur-xl bg-white/2 
                        border border-white/10
                        shadow-[0_8px_32px_0_rgba(255,43,6,0.1)]
                        before:absolute before:inset-0 
-                       before:bg-gradient-to-br before:from-white/[0.05] before:via-transparent before:to-transparent
+                       before:bg-linear-to-br before:from-white/5 before:via-transparent before:to-transparent
                        before:rounded-3xl before:pointer-events-none
                        after:absolute after:inset-0
-                       after:bg-gradient-to-t after:from-[#FF2B06]/5 after:via-transparent after:to-transparent
+                       after:bg-linear-to-t after:from-[#FF2B06]/5 after:via-transparent after:to-transparent
                        after:rounded-3xl after:pointer-events-none
                        hover:border-white/20 hover:shadow-[0_8px_32px_0_rgba(255,43,6,0.15)]
                        transition-all duration-500"
           >
             {/* Inner glow effect */}
-            <div className="absolute inset-0 rounded-3xl bg-gradient-to-r from-[#FF2B06]/5 via-transparent to-[#FF2B06]/5 blur-xl opacity-50" />
+            <div className="absolute inset-0 rounded-3xl bg-linear-to-r from-[#FF2B06]/5 via-transparent to-[#FF2B06]/5 blur-xl opacity-50" />
 
             <motion.div
               {...bottomAnimation}

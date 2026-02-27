@@ -303,7 +303,7 @@ export function Hero() {
 
         <h1
           ref={headlineRef}
-          className="text-[clamp(1.75rem,8vw,5rem)] leading-[1.05] tracking-tight text-white mb-6 break-words"
+          className="text-[clamp(1.75rem,8vw,5rem)] leading-[1.05] tracking-tight text-white mb-6 wrap-break-word"
         >
           <span className="font-bold">The</span>{" "}
           <span className="font-bold">Paradox</span>{" "}

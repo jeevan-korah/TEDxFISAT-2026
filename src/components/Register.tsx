@@ -71,7 +71,7 @@ export function Register() {
                 className={`relative text-left rounded-xl p-5 sm:p-6 border transition-all duration-300 cursor-pointer ${
                   isActive
                     ? 'border-[#FF2B06]/60 bg-[#FF2B06]/6'
-                    : 'border-white/[0.06] bg-white/[0.02] hover:border-white/[0.12]'
+                    : 'border-white/6 bg-white/2 hover:border-white/12'
                 }`}
               >
                 {t.popular && (
@@ -124,7 +124,7 @@ export function Register() {
                 value={formData.name}
                 onChange={(e) => setFormData({ ...formData, name: e.target.value })}
                 placeholder="John Doe"
-                className="w-full px-4 py-3 bg-white/[0.04] border border-white/[0.08] rounded-lg text-white text-sm placeholder:text-white/20 focus:outline-none focus:border-[#FF2B06]/50 focus:ring-1 focus:ring-[#FF2B06]/20 transition-all duration-200"
+                className="w-full px-4 py-3 bg-white/4 border border-white/8 rounded-lg text-white text-sm placeholder:text-white/20 focus:outline-none focus:border-[#FF2B06]/50 focus:ring-1 focus:ring-[#FF2B06]/20 transition-all duration-200"
               />
             </div>
             <div>
@@ -138,7 +138,7 @@ export function Register() {
                 value={formData.email}
                 onChange={(e) => setFormData({ ...formData, email: e.target.value })}
                 placeholder="you@example.com"
-                className="w-full px-4 py-3 bg-white/[0.04] border border-white/[0.08] rounded-lg text-white text-sm placeholder:text-white/20 focus:outline-none focus:border-[#FF2B06]/50 focus:ring-1 focus:ring-[#FF2B06]/20 transition-all duration-200"
+                className="w-full px-4 py-3 bg-white/4 border border-white/8 rounded-lg text-white text-sm placeholder:text-white/20 focus:outline-none focus:border-[#FF2B06]/50 focus:ring-1 focus:ring-[#FF2B06]/20 transition-all duration-200"
               />
             </div>
             <div>
@@ -152,7 +152,7 @@ export function Register() {
                 value={formData.phone}
                 onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
                 placeholder="+91 XXXXXXXXXX"
-                className="w-full px-4 py-3 bg-white/[0.04] border border-white/[0.08] rounded-lg text-white text-sm placeholder:text-white/20 focus:outline-none focus:border-[#FF2B06]/50 focus:ring-1 focus:ring-[#FF2B06]/20 transition-all duration-200"
+                className="w-full px-4 py-3 bg-white/4 border border-white/8 rounded-lg text-white text-sm placeholder:text-white/20 focus:outline-none focus:border-[#FF2B06]/50 focus:ring-1 focus:ring-[#FF2B06]/20 transition-all duration-200"
               />
             </div>
             <button

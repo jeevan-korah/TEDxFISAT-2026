@@ -159,7 +159,7 @@ const Team = () => {
 
                       {/* Description overlay */}
                       <div
-                        className={`absolute inset-0 bg-gradient-to-t from-gray-950/95 via-gray-950/80 to-gray-950/40 transition-opacity duration-300 flex items-end justify-start p-3 sm:p-6 ${
+                        className={`absolute inset-0 bg-linear-to-t from-gray-950/95 via-gray-950/80 to-gray-950/40 transition-opacity duration-300 flex items-end justify-start p-3 sm:p-6 ${
                           activeCard === index
                             ? "opacity-100"
                             : "opacity-0 md:group-hover/image:opacity-100"
