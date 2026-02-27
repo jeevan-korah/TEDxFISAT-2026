@@ -44,13 +44,13 @@ export function About() {
     >
       <div className="max-w-6xl mx-auto px-5 sm:px-8">
         {/* Hero intro */}
-        <div className="mb-28 sm:mb-36">
+        <div className="mb-28 sm:mb-36 text-center max-w-4xl mx-auto">
           <motion.span
             initial={{ opacity: 0 }}
             whileInView={{ opacity: 1 }}
             viewport={{ once: true }}
             transition={{ duration: 0.8 }}
-            className="text-[11px] tracking-[0.25em] uppercase text-white/25 mb-6 block"
+            className="text-[11px] tracking-[0.25em] uppercase text-[#FF2B06]/70 mb-6 block"
           >
             About the event
           </motion.span>
@@ -60,7 +60,7 @@ export function About() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: "-80px" }}
             transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
-            className="text-[clamp(2rem,5vw,3.5rem)] text-white font-bold leading-[1.15] max-w-3xl"
+            className="text-[clamp(2rem,5vw,3.5rem)] text-white font-bold leading-[1.15] mx-auto"
           >
             The Paradox{" "}
             <span className="text-white/25 font-light italic">of Choice</span>
@@ -71,7 +71,7 @@ export function About() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: "-60px" }}
             transition={{ duration: 0.7, delay: 0.15, ease: [0.22, 1, 0.36, 1] }}
-            className="text-base sm:text-lg text-white/40 leading-[1.9] max-w-2xl mt-8 font-light"
+            className="text-base sm:text-lg text-white/40 leading-[1.9] mx-auto mt-8 font-light"
           >
             TEDxFISAT 2026 brings together inspiring ideas, diverse perspectives, and meaningful
             conversations that encourage individuals to think differently and act with purpose.
@@ -86,12 +86,12 @@ export function About() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: "-80px" }}
               transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
-              className="flex flex-col"
+              className="flex flex-col p-6 sm:p-8 bg-white/[0.01] rounded-xl min-h-[200px]"
             >
               <span className="text-[10px] tracking-[0.3em] uppercase text-[#FF2B06]/60 mb-4 block">
                 TEDx
               </span>
-              <p className="text-[15px] sm:text-base text-white/45 leading-[1.9] font-light">
+              <p className="text-[15px] sm:text-base text-white/65 leading-[1.9] font-light">
                 A global initiative created in the spirit of TED's mission —{" "}
                 <span className="text-white/80">Ideas Worth Spreading</span>.
                 Independently organized programs designed to bring
@@ -105,12 +105,12 @@ export function About() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: "-80px" }}
               transition={{ duration: 0.8, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
-              className="flex flex-col justify-center"
+              className="flex flex-col p-6 sm:p-8 bg-white/[0.01] rounded-xl min-h-[200px]"
             >
               <span className="text-[10px] tracking-[0.3em] uppercase text-[#FF2B06]/60 mb-4 block">
                 TEDxFISAT
               </span>
-              <p className="text-[15px] sm:text-base text-white/45 leading-[1.9] font-light">
+              <p className="text-[15px] sm:text-base text-white/65 leading-[1.9] font-light">
                 An independently organized TEDx event hosted at the{" "}
                 <span className="text-white/80">Federal Institute of Science and Technology</span>.
                 Connecting thinkers, innovators, artists, and
@@ -145,16 +145,16 @@ export function About() {
                 {/* Top accent line per item */}
                 <div className="hidden sm:block h-px w-full mb-8 flex justify-center">
                   <div
-                    className="h-full bg-[#FF2B06]/30 group-hover:bg-[#FF2B06] transition-colors duration-700 mx-auto"
+                    className="h-full bg-[#FF2B06]/30 mx-auto"
                     style={{ width: "40px" }}
                   />
                 </div>
 
                 <div className="sm:px-4">
-                  <h3 className="text-sm sm:text-base lg:text-lg text-white/70 font-medium tracking-wide mb-2.5 group-hover:text-white transition-colors duration-500">
+                  <h3 className="text-sm sm:text-base lg:text-lg text-white font-medium tracking-wide mb-2.5">
                     {item.title}
                   </h3>
-                  <p className="text-[13px] sm:text-sm text-white/30 leading-[1.7] font-light">
+                  <p className="text-[13px] sm:text-sm text-white/60 leading-[1.7] font-light">
                     {item.description}
                   </p>
                 </div>
@@ -183,7 +183,19 @@ export function About() {
               className="flex-1"
             >
               <span className="text-4xl sm:text-5xl lg:text-7xl font-extralight text-white/90 tabular-nums tracking-tighter block">
-                {stat.value}
+                {stat.value.includes('+') ? (
+                  <>
+                    {stat.value.replace('+', '')}
+                    <span className="text-[#FF2B06]">+</span>
+                  </>
+                ) : stat.value.includes('hrs') ? (
+                  <>
+                    {stat.value.replace('hrs', '')}
+                    <span className="text-[#FF2B06]">hrs</span>
+                  </>
+                ) : (
+                  stat.value
+                )}
               </span>
               <span className="text-[11px] sm:text-xs tracking-[0.2em] uppercase text-white/20 mt-2 block">
                 {stat.label}
