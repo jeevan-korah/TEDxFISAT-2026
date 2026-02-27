@@ -111,7 +111,7 @@ const CTA = ({ className }: CTAProps) => {
               className="flex flex-col gap-6 items-center mx-auto relative z-10"
             >
               <div className="flex flex-col gap-3 items-center text-center font-sans">
-                <h2 className="text-3xl md:text-5xl font-light italic text-white/90 drop-shadow-lg tracking-tight">
+                <h2 className="text-2xl sm:text-3xl md:text-5xl font-light italic text-white/90 drop-shadow-lg tracking-tight">
                   When everything is possible,
                   <br />
                   <span className="text-[#FF2B06] font-bold not-italic drop-shadow-[0_0_20px_rgba(255,43,6,0.3)] tracking-tight">

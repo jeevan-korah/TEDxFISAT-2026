@@ -74,7 +74,7 @@ export function Hero() {
           yPercent: -50,
           left: "50%",
           top: "50%",
-          width: "clamp(280px, 70vw, 680px)", // Reduced from 320px and 80vw
+          width: "clamp(220px, 70vw, 680px)",
           scale: initialScale,
           zIndex: 60,
           opacity: 1,
@@ -230,7 +230,7 @@ export function Hero() {
       // style={{ backgroundImage: "url('/tedxbg.webp')" }}
     >
       {/* Background layers */}
-      <div className="absolute inset-0 w-100% h-100%">
+      <div className="absolute inset-0 w-full h-full">
         <AnimatedGridPattern
           numSquares={30}
           maxOpacity={0.1}
@@ -251,7 +251,7 @@ export function Hero() {
           alphaParticles={false}
           disableRotation={false}
           pixelRatio={1}
-          className="w-100% h-100%"
+          className="w-full h-full"
         />
       </div>
 
@@ -275,7 +275,7 @@ export function Hero() {
         src="/logo-white.png"
         alt="TEDxFISAT"
         className="pointer-events-none select-none"
-        style={{ width: "clamp(280px, 70vw, 680px)" }}
+        style={{ width: "clamp(220px, 70vw, 680px)" }}
       />
 
       {/* Main hero content */}
@@ -303,7 +303,7 @@ export function Hero() {
 
         <h1
           ref={headlineRef}
-          className="text-[clamp(2rem,10vw,5rem)] leading-[1.05] tracking-tight text-white mb-6 "
+          className="text-[clamp(1.75rem,8vw,5rem)] leading-[1.05] tracking-tight text-white mb-6 break-words"
         >
           <span className="font-bold">The</span>{" "}
           <span className="font-bold">Paradox</span>{" "}

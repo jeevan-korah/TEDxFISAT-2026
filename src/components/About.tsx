@@ -1,26 +1,22 @@
-import { motion } from "motion/react";
-import { Lightbulb, Users, Rocket, Globe } from "lucide-react";
+import { motion, useScroll, useTransform } from "motion/react";
+import { useRef } from "react";
 
 const pillars = [
   {
-    icon: Lightbulb,
     title: "Innovative Ideas",
     description:
       "Groundbreaking concepts that challenge conventional thinking.",
   },
   {
-    icon: Users,
     title: "Diverse Voices",
     description:
       "Perspectives from leaders across technology, arts, and science.",
   },
   {
-    icon: Rocket,
     title: "Future Forward",
     description: "Solutions that are actively shaping the world of tomorrow.",
   },
   {
-    icon: Globe,
     title: "Global Impact",
     description: "A community passionate about driving positive change.",
   },
@@ -33,98 +29,166 @@ const stats = [
 ];
 
 export function About() {
+  const sectionRef = useRef<HTMLElement>(null);
+  const { scrollYProgress } = useScroll({
+    target: sectionRef,
+    offset: ["start end", "end start"],
+  });
+  const lineHeight = useTransform(scrollYProgress, [0.1, 0.5], ["0%", "100%"]);
+
   return (
     <section
+      ref={sectionRef}
       id="about"
-      className="relative py-24 sm:py-32 bg-[#0a0a0a] overflow-hidden"
+      className="relative py-28 sm:py-40 bg-[#0a0a0a] overflow-hidden"
     >
-      {/* Subtle side accent */}
-      <div className="absolute top-0 right-0 w-1/3 h-full bg-linear-to-l from-[#FF2B06]/3 to-transparent pointer-events-none" />
-
-      <div className="max-w-7xl mx-auto px-5 sm:px-8">
-        {/* Section intro — left-aligned, not centered */}
-        <div className="grid lg:grid-cols-[1fr_1.2fr] gap-12 lg:gap-20 mb-20 sm:mb-24">
-          <motion.div
-            initial={{ opacity: 0, x: -20 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true, margin: "-80px" }}
-            transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
+      <div className="max-w-6xl mx-auto px-5 sm:px-8">
+        {/* Hero intro */}
+        <div className="mb-28 sm:mb-36">
+          <motion.span
+            initial={{ opacity: 0 }}
+            whileInView={{ opacity: 1 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.8 }}
+            className="text-[11px] tracking-[0.25em] uppercase text-white/25 mb-6 block"
           >
-            <span className="text-xs tracking-[0.15em] uppercase text-[#FF2B06] mb-4 block">
-              About TEDxFISAT
-            </span>
-            <h2 className="text-3xl sm:text-4xl lg:text-5xl text-white font-bold leading-tight">
-              The Paradox
-              <br />
-              <span className="text-white/40 font-light italic">of Choice</span>
-            </h2>
-          </motion.div>
+            About the event
+          </motion.span>
 
-          <motion.div
-            initial={{ opacity: 0, y: 16 }}
+          <motion.h2
+            initial={{ opacity: 0, y: 30 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: "-80px" }}
-            transition={{ duration: 0.6, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
-            className="flex items-end"
+            transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
+            className="text-[clamp(2rem,5vw,3.5rem)] text-white font-bold leading-[1.15] max-w-3xl"
           >
-            <p className="text-base sm:text-lg text-white/50 leading-relaxed max-w-xl">
-              TEDxFISAT is an independently organized TED event bringing
-              together thinkers, innovators, and dreamers. Our theme explores
-              how we can transcend limitations and create meaningful impact — in
-              technology, culture, and the human experience.
-            </p>
-          </motion.div>
+            The Paradox{" "}
+            <span className="text-white/25 font-light italic">of Choice</span>
+          </motion.h2>
+
+          <motion.p
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, margin: "-60px" }}
+            transition={{ duration: 0.7, delay: 0.15, ease: [0.22, 1, 0.36, 1] }}
+            className="text-base sm:text-lg text-white/40 leading-[1.9] max-w-2xl mt-8 font-light"
+          >
+            TEDxFISAT 2026 brings together inspiring ideas, diverse perspectives, and meaningful
+            conversations that encourage individuals to think differently and act with purpose.
+          </motion.p>
         </div>
 
-        {/* Pillars — 2x2 grid on mobile, 4-col on desktop */}
-        <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6 mb-20 sm:mb-24">
-          {pillars.map((item, i) => (
+        {/* TEDx + TEDxFISAT — asymmetric editorial layout */}
+        <div className="relative mb-28 sm:mb-36">
+          <div className="grid lg:grid-cols-2 gap-12 lg:gap-16">
             <motion.div
-              key={item.title}
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: "-60px" }}
-              transition={{ duration: 0.5, delay: i * 0.08 }}
-              className="group p-5 sm:p-6 rounded-xl bg-white/[0.02] border border-white/[0.04] hover:border-white/[0.08] hover:bg-white/[0.04] transition-all duration-300"
+              viewport={{ once: true, margin: "-80px" }}
+              transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
             >
-              <div className="w-10 h-10 rounded-lg bg-[#FF2B06]/10 flex items-center justify-center mb-4 group-hover:bg-[#FF2B06]/20 transition-colors duration-300">
-                <item.icon className="w-5 h-5 text-[#FF2B06]" />
-              </div>
-              <h3 className="text-sm sm:text-base text-white font-medium mb-1.5">
-                {item.title}
-              </h3>
-              <p className="text-xs sm:text-sm text-white/40 leading-relaxed">
-                {item.description}
+              <span className="text-[10px] tracking-[0.3em] uppercase text-[#FF2B06]/60 mb-4 block">
+                TEDx
+              </span>
+              <p className="text-[15px] sm:text-base text-white/45 leading-[1.9] font-light">
+                A global initiative created in the spirit of TED's mission —{" "}
+                <span className="text-white/80">Ideas Worth Spreading</span>.
+                Independently organized programs designed to bring
+                communities together through powerful talks and shared experiences that inspire
+                learning, dialogue, and innovation.
               </p>
+            </motion.div>
+
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, margin: "-80px" }}
+              transition={{ duration: 0.8, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
+            >
+              <span className="text-[10px] tracking-[0.3em] uppercase text-[#FF2B06]/60 mb-4 block">
+                TEDxFISAT
+              </span>
+              <p className="text-[15px] sm:text-base text-white/45 leading-[1.9] font-light">
+                An independently organized TEDx event hosted at the{" "}
+                <span className="text-white/80">Federal Institute of Science and Technology</span>.
+                Connecting thinkers, innovators, artists, and
+                change makers who share ideas capable of inspiring curiosity and positive change.
+                A space where ideas extend beyond the stage, encouraging conversations that
+                influence individuals and communities alike.
+              </p>
+            </motion.div>
+          </div>
+        </div>
+
+        {/* Pillars — inline flowing list */}
+        <div className="mb-28 sm:mb-36">
+          <motion.div
+            initial={{ opacity: 0 }}
+            whileInView={{ opacity: 1 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.6 }}
+            className="h-px w-full bg-gradient-to-r from-white/[0.08] via-white/[0.04] to-transparent mb-12 sm:mb-16"
+          />
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-y-10 sm:gap-y-0 gap-x-0">
+            {pillars.map((item, i) => (
+              <motion.div
+                key={item.title}
+                initial={{ opacity: 0 }}
+                whileInView={{ opacity: 1 }}
+                viewport={{ once: true, margin: "-40px" }}
+                transition={{ duration: 0.5, delay: i * 0.08 }}
+                className="group relative"
+              >
+                {/* Top accent line per item */}
+                <div className="hidden sm:block h-px w-full mb-8">
+                  <div
+                    className="h-full bg-[#FF2B06]/30 group-hover:bg-[#FF2B06] transition-colors duration-700"
+                    style={{ width: "40px" }}
+                  />
+                </div>
+
+                <div className="sm:pr-8">
+                  <h3 className="text-sm sm:text-base lg:text-lg text-white/70 font-medium tracking-wide mb-2.5 group-hover:text-white transition-colors duration-500">
+                    {item.title}
+                  </h3>
+                  <p className="text-[13px] sm:text-sm text-white/30 leading-[1.7] font-light">
+                    {item.description}
+                  </p>
+                </div>
+              </motion.div>
+            ))}
+          </div>
+        </div>
+
+        {/* Stats — large type, left-aligned */}
+        <motion.div
+          initial={{ opacity: 0 }}
+          whileInView={{ opacity: 1 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.6 }}
+          className="h-px w-full bg-gradient-to-r from-white/[0.08] via-white/[0.04] to-transparent mb-12 sm:mb-16"
+        />
+
+        <div className="flex flex-col sm:flex-row sm:items-baseline gap-10 sm:gap-4">
+          {stats.map((stat, i) => (
+            <motion.div
+              key={stat.label}
+              initial={{ opacity: 0, y: 16 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, margin: "-40px" }}
+              transition={{ duration: 0.6, delay: i * 0.1, ease: [0.22, 1, 0.36, 1] }}
+              className="flex-1"
+            >
+              <span className="text-4xl sm:text-5xl lg:text-7xl font-extralight text-white/90 tabular-nums tracking-tighter block">
+                {stat.value}
+              </span>
+              <span className="text-[11px] sm:text-xs tracking-[0.2em] uppercase text-white/20 mt-2 block">
+                {stat.label}
+              </span>
             </motion.div>
           ))}
         </div>
-
-        {/* Stats bar */}
-        <motion.div
-          initial={{ opacity: 0, y: 16 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: "-60px" }}
-          transition={{ duration: 0.6 }}
-          className="flex flex-col sm:flex-row items-center justify-around gap-8 sm:gap-4 py-10 sm:py-12 rounded-2xl bg-white/[0.02] border border-white/[0.05]"
-        >
-          {stats.map((stat, i) => (
-            <div
-              key={stat.label}
-              className="text-center flex flex-col items-center"
-            >
-              <span className="text-3xl sm:text-4xl lg:text-5xl font-bold text-[#FF2B06] tabular-nums">
-                {stat.value}
-              </span>
-              <span className="text-xs sm:text-sm text-white/40 mt-1">
-                {stat.label}
-              </span>
-              {i < stats.length - 1 && (
-                <div className="sm:hidden w-12 h-px bg-white/10 mt-6" />
-              )}
-            </div>
-          ))}
-        </motion.div>
       </div>
     </section>
   );

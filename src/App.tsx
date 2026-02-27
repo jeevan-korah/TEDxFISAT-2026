@@ -24,7 +24,7 @@ export default function App() {
       </AnimatePresence>
 
       <div
-        className={`min-h-screen bg-black ${isLoading ? "overflow-hidden h-screen" : ""}`}
+        className={`min-h-screen bg-black ${isLoading ? "overflow-hidden h-dvh" : ""}`}
       >
         {/*
           Header is always rendered (even while loading) so that GSAP in Hero.tsx

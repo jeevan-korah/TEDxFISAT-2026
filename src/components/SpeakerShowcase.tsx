@@ -460,19 +460,19 @@ export const SpeakerShowcase: React.FC = () => {
                   }`}
                 >
                   {/* Image */}
-                  <div className="flex-shrink-0 speaker-image">
+                  <div className="flex-shrink-0 speaker-image w-full md:w-auto">
                     <div className="relative rounded-lg overflow-hidden ">
                       <img
                         src={`${speaker.image}?auto=format&fit=crop&w=500&q=80`}
                         alt={speaker.name}
-                        className="w-[220px] sm:w-[220px] h-[260px] object-cover hover:grayscale-0 transition duration-500"
+                        className="w-full sm:w-[220px] h-[220px] sm:h-[260px] object-cover hover:grayscale-0 transition duration-500"
                       />
                     </div>
                   </div>
 
                   {/* Content */}
                   <div className="flex-1 speaker-content">
-                    <p className="text-[11px] uppercase tracking-widest text-white/30 mb-2">
+                    <p className="text-xs uppercase tracking-widest text-white/30 mb-2">
                       {speaker.tagline}
                     </p>
 

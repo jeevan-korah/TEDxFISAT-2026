@@ -130,7 +130,7 @@ const Team = () => {
               </div>
             </motion.div>
 
-            <div className="grid grid-cols-2 lg:grid-cols-4 gap-6 w-full">
+            <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-6 w-full">
               {teamData?.map((value, index) => {
                 return (
                   <motion.div
@@ -146,7 +146,7 @@ const Team = () => {
                     className="group flex flex-col items-start gap-6"
                   >
                     <div
-                      className="relative w-full h-80 overflow-hidden group/image cursor-pointer"
+                      className="relative w-full h-52 sm:h-64 lg:h-80 overflow-hidden group/image cursor-pointer"
                       onClick={() => handleCardClick(index)}
                     >
                       <img
@@ -157,31 +157,16 @@ const Team = () => {
                         className="w-full h-full object-cover grayscale"
                       />
 
-                      {/* Tap hint - only shown on mobile when scrolling */}
-                      <div
-                        className={`absolute inset-0 bg-black/40 backdrop-blur-[2px] flex items-center justify-center pointer-events-none transition-opacity duration-300 md:hidden ${
-                          showTapHint && activeCard !== index
-                            ? "opacity-100"
-                            : "opacity-0"
-                        }`}
-                      >
-                        <div className="bg-white/90 px-4 py-2 rounded-full">
-                          <p className="text-xs font-medium text-gray-900">
-                            Tap to learn more
-                          </p>
-                        </div>
-                      </div>
-
                       {/* Description overlay */}
                       <div
-                        className={`absolute inset-0 bg-gradient-to-t from-gray-950/95 via-gray-950/80 to-gray-950/40 transition-opacity duration-300 flex items-end justify-start p-6 ${
+                        className={`absolute inset-0 bg-gradient-to-t from-gray-950/95 via-gray-950/80 to-gray-950/40 transition-opacity duration-300 flex items-end justify-start p-3 sm:p-6 ${
                           activeCard === index
                             ? "opacity-100"
                             : "opacity-0 md:group-hover/image:opacity-100"
                         }`}
                       >
                         <p
-                          className={`text-sm font-normal text-white leading-relaxed transform transition-all duration-300 delay-100 ${
+                          className={`text-xs sm:text-sm font-normal text-white leading-relaxed transform transition-all duration-300 delay-100 ${
                             activeCard === index
                               ? "translate-y-0 opacity-100"
                               : "translate-y-4 opacity-0 md:group-hover/image:translate-y-0 md:group-hover/image:opacity-100"
@@ -191,11 +176,11 @@ const Team = () => {
                         </p>
                       </div>
                     </div>
-                    <div className="flex flex-col gap-1">
-                      <h3 className="text-xl font-medium text-accent">
+                    <div className="flex flex-col gap-0.5 sm:gap-1">
+                      <h3 className="text-sm sm:text-base lg:text-xl font-medium text-accent truncate">
                         {value.name}
                       </h3>
-                      <p className="text-sm font-normal text-[#ed0028]/90">
+                      <p className="text-xs sm:text-sm font-normal text-[#ed0028]/90 truncate">
                         {value.role}
                       </p>
                     </div>

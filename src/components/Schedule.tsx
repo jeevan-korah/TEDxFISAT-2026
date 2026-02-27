@@ -71,7 +71,7 @@ export function Schedule() {
                     {item.title}
                   </h3>
                 </div>
-                <p className="text-xs sm:text-sm text-white/30 ml-[3.75rem]">
+                <p className="text-xs sm:text-sm text-white/30 pl-[3.75rem] sm:ml-0 sm:pl-[3.75rem]">
                   {item.desc}
                 </p>
               </div>

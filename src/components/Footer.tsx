@@ -101,7 +101,7 @@ export function Footer() {
                   key={s.label}
                   href={s.href}
                   aria-label={s.label}
-                  className="w-9 h-9 bg-white/[0.04] rounded-lg flex items-center justify-center hover:bg-[#FF2B06] transition-colors duration-200"
+                  className="w-10 h-10 bg-white/[0.04] rounded-lg flex items-center justify-center hover:bg-[#FF2B06] transition-colors duration-200"
                 >
                   <s.icon className="w-4 h-4" />
                 </a>

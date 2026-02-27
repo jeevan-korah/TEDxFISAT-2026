@@ -70,14 +70,16 @@ export function Gallery() {
           ))}
         </div> */}
       </div>
-      <div style={{ width: "100vw", height: "50vh" }}>
+      <div className="w-full h-[40vh] sm:h-[50vh] lg:h-[60vh] overflow-hidden">
         <DomeGallery
           fit={0.8}
-          minRadius={900}
+          minRadius={typeof window !== 'undefined' && window.innerWidth < 640 ? 400 : 900}
           maxVerticalRotationDeg={0}
           segments={34}
           dragDampening={2}
           grayscale={false}
+          openedImageWidth="min(400px, 85vw)"
+          openedImageHeight="min(400px, 85vw)"
         />
       </div>
     </section>
