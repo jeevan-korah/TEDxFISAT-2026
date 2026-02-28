@@ -27,7 +27,7 @@ export default function App() {
         className={`min-h-screen bg-black ${isLoading ? "overflow-hidden h-screen" : ""}`}
       >
         {/*
-          Header is alwaysssss rendered (even while loading) so that GSAP in Hero.tsx
+          Heeader is alwaysssss rendered (even while loading) so that GSAP in Hero.tsx
           can query it via document.querySelector("header") and animate it in.
           It starts visually hidden via GSAP's initial set (opacity: 0, y: -20).
         */}
