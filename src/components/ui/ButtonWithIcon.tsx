@@ -1,23 +1,25 @@
 import { Button } from "../ui/button";
-import { ArrowUpRight, Loader, X } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
 
-const ButtonWithIconDemo = () => {
+const EarlyBirdTicketButton = () => {
   return (
     <Button
-      // onClick={() => window.open("https://tedxadmin.vercel.app/")}
-      className="relative cursor-pointer bg-[#ed0028] hover:bg-[#df0126] text-sm font-medium rounded-full h-12 p-1 ps-6 pe-14 group transition-all duration-500 hover:ps-14 hover:pe-6 w-fit overflow-hidden"
+      className="relative cursor-pointer bg-[#ed0028] hover:bg-[#c7001f] text-white font-medium rounded-full h-11 px-7 group overflow-hidden shadow-lg transition-all duration-400 hover:shadow-xl"
+      asChild
     >
-      <span className="relative z-10 transition-all duration-500">
-        {/* Register for <span className=" font-bold">TEDxFISAT</span> */}
-        <span className="font-normal">Coming Soon</span>
-      </span>
-      <div className="absolute right-1 w-10 h-10 bg-white  text-black rounded-full flex items-center justify-center transition-all duration-500 group-hover:right-[calc(100%-44px)] group-hover:rotate-45 ">
-        {" "}
-        {/* <ArrowUpRight className="w-4 h-4" />{" "} */}
-        <Loader className="w-4 h-4" />{" "}
-      </div>
+      <a href="https://tedxadmin.vercel.app/" target="_blank" rel="noopener noreferrer">
+        <span className="relative z-10 flex items-center gap-2">
+          Early Bird Live Now — Get Tickets
+          <ArrowUpRight
+            className="w-4 h-4 transition-transform duration-500 group-hover:translate-x-1 group-hover:-translate-y-1"
+          />
+        </span>
+
+        {/* Optional subtle pulse background */}
+        <div className="absolute inset-0 bg-white/10 animate-pulse opacity-0 group-hover:opacity-100 transition-opacity duration-700" />
+      </a>
     </Button>
   );
 };
 
-export default ButtonWithIconDemo;
+export default EarlyBirdTicketButton;
