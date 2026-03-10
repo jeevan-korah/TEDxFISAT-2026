@@ -210,7 +210,6 @@
 import React, { useEffect, useRef } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import AkhilSreekumar from "../../public/speakers/AkhilSreekumar.png";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -300,66 +299,167 @@ type Speaker = {
 //   },
 // ];
 
+// const speakers: Speaker[] = [
+//   // {
+//   //   name: "Akhil Sreekumar",
+//   //   role: "Social Media Influencer & Glitter Artist",
+//   //   tagline: "Art That Shines Beyond Canvas",
+//   //   image: AkhilSreekumar, // replace with actual import or image URL
+//   //   content: [
+//   //     {
+//   //       text: "Exploring how creativity can transform ordinary expression into ",
+//   //     },
+//   //     { text: "immersive visual storytelling", highlight: true },
+//   //     {
+//   //       text: " that builds identity, confidence, and community in the digital age.",
+//   //     },
+//   //   ],
+//   // },
+//   // {
+//   //   name: "Sabareesh",
+//   //   role: "Standup Comedian & Marketer",
+//   //   tagline: "Humor Meets Human Insight",
+//   //   image: AkhilSreekumar,
+//   //   content: [
+//   //     { text: "Decoding how " },
+//   //     { text: "everyday cultural moments", highlight: true },
+//   //     {
+//   //       text: " can become powerful tools for connection, relatability, and impact through comedy.",
+//   //     },
+//   //   ],
+//   // },
+//   // {
+//   //   name: "Abhijith Anilkumar",
+//   //   role: "Singer & Performer",
+//   //   tagline: "Tradition Reimagined Through Sound",
+//   //   image: AkhilSreekumar,
+//   //   content: [
+//   //     { text: "Blending " },
+//   //     {
+//   //       text: "Carnatic heritage with contemporary performance",
+//   //       highlight: true,
+//   //     },
+//   //     {
+//   //       text: " to redefine how classical music resonates with modern audiences.",
+//   //     },
+//   //   ],
+//   // },
+//   // {
+//   //   name: "Sohan Roy",
+//   //   role: "Entrepreneur & Visionary Leader",
+//   //   tagline: "Leadership That Builds Legacies",
+//   //   image: "./speakers/sohan.png",
+//   //   content: [
+//   //     { text: "Sharing insights on how bold vision and " },
+//   //     { text: "purpose-driven leadership", highlight: true },
+//   //     {
+//   //       text: " can transform industries and inspire sustainable global impact.",
+//   //     },
+//   //   ],
+//   // },
+//   // {
+//   //   name: "Sohan Roy",
+//   //   role: "Entrepreneur & Visionary Leader",
+//   //   tagline: "Leadership That Builds Legacies",
+//   //   image: "./speakers/nipun.png",
+//   //   content: [
+//   //     { text: "Sharing insights on how bold vision and " },
+//   //     { text: "purpose-driven leadership", highlight: true },
+//   //     {
+//   //       text: " can transform industries and inspire sustainable global impact.",
+//   //     },
+//   //   ],
+//   // },
+//   // {
+//   //   name: "Sohan Roy",
+//   //   role: "Entrepreneur & Visionary Leader",
+//   //   tagline: "Leadership That Builds Legacies",
+//   //   image: "./speakers/navaneeth.png",
+//   //   content: [
+//   //     { text: "Sharing insights on how bold vision and " },
+//   //     { text: "purpose-driven leadership", highlight: true },
+//   //     {
+//   //       text: " can transform industries and inspire sustainable global impact.",
+//   //     },
+//   //   ],
+//   // },
+//   // {
+//   //   name: "Sohan Roy",
+//   //   role: "Entrepreneur & Visionary Leader",
+//   //   tagline: "Leadership That Builds Legacies",
+//   //   image: "./speakers/abhijith.png",
+//   //   content: [
+//   //     { text: "Sharing insights on how bold vision and " },
+//   //     { text: "purpose-driven leadership", highlight: true },
+//   //     {
+//   //       text: " can transform industries and inspire sustainable global impact.",
+//   //     },
+//   //   ],
+//   // },
+// ];
+
 const speakers: Speaker[] = [
-  {
-    name: "Akhil Sreekumar",
-    role: "Social Media Influencer & Glitter Artist",
-    tagline: "Art That Shines Beyond Canvas",
-    image: AkhilSreekumar, // replace with actual import or image URL
-    content: [
-      {
-        text: "Exploring how creativity can transform ordinary expression into ",
-      },
-      { text: "immersive visual storytelling", highlight: true },
-      {
-        text: " that builds identity, confidence, and community in the digital age.",
-      },
-    ],
-  },
-  {
-    name: "Sabareesh",
-    role: "Standup Comedian & Marketer",
-    tagline: "Humor Meets Human Insight",
-    image: AkhilSreekumar,
-    content: [
-      { text: "Decoding how " },
-      { text: "everyday cultural moments", highlight: true },
-      {
-        text: " can become powerful tools for connection, relatability, and impact through comedy.",
-      },
-    ],
-  },
   {
     name: "Abhijith Anilkumar",
     role: "Singer & Performer",
     tagline: "Tradition Reimagined Through Sound",
-    image: AkhilSreekumar,
+    image: "./speakers/abhijith.png",
     content: [
-      { text: "Blending " },
-      {
-        text: "Carnatic heritage with contemporary performance",
-        highlight: true,
-      },
-      {
-        text: " to redefine how classical music resonates with modern audiences.",
-      },
+      { text: "A playback singer with strong " },
+      { text: "Carnatic roots and powerful stage presence", highlight: true },
+      { text: ", performing across Malayalam, Tamil, and Telugu industries." },
+      { text: " Winner of " },
+      { text: "Super4 Season 2", highlight: true },
+      { text: " and lead singer of Masala Coffee." },
     ],
   },
   {
-    name: "Sohan Roy",
-    role: "Entrepreneur & Visionary Leader",
+    name: "Dr. Sohan Roy",
+    role: "Entrepreneur, Naval Architect & Filmmaker",
     tagline: "Leadership That Builds Legacies",
-    image: AkhilSreekumar,
+    image: "./speakers/sohan.png",
     content: [
-      { text: "Sharing insights on how bold vision and " },
-      { text: "purpose-driven leadership", highlight: true },
+      { text: "Founder and CEO of " },
+      { text: "Aries Group", highlight: true },
       {
-        text: " can transform industries and inspire sustainable global impact.",
+        text: ", a UAE-based multinational across maritime and media industries.",
       },
+      { text: " Creator of " },
+      { text: "Project Indywood", highlight: true },
+      { text: " and filmmaker of the award-winning DAM999." },
+    ],
+  },
+  {
+    name: "Nipun Viju",
+    role: "Fitness Entrepreneur",
+    tagline: "Building Strength Beyond the Gym",
+    image: "./speakers/nipun.png",
+    content: [
+      { text: "Founder of " },
+      { text: "Dawnage", highlight: true },
+      { text: ", a fitness and lifestyle transformation company." },
+      { text: " Inspiring people to build " },
+      { text: "discipline, strength, and sustainable habits", highlight: true },
+      { text: " for long-term health." },
+    ],
+  },
+  {
+    name: "Navaneeth P",
+    role: "Advocate & Digital Educator",
+    tagline: "Making Law Simple and Accessible",
+    image: "./speakers/navaneeth.png",
+    content: [
+      { text: "Known online as " },
+      { text: "LawyerBro", highlight: true },
+      {
+        text: ", Navaneeth simplifies complex legal topics through Malayalam content.",
+      },
+      { text: " Helping thousands understand " },
+      { text: "their rights and the legal system", highlight: true },
+      { text: "." },
     ],
   },
 ];
-
 export const SpeakerShowcase: React.FC = () => {
   const sectionRef = useRef<HTMLDivElement>(null);
 
@@ -442,7 +542,7 @@ export const SpeakerShowcase: React.FC = () => {
             </span>
           </h2>
           <p className="text-base sm:text-lg text-white/40 max-w-lg mx-auto">
-            Thinkers, builders, storytellers — each with an idea worth
+            Thinkers, builders, storytellers - each with an idea worth
             spreading.
           </p>
         </div>

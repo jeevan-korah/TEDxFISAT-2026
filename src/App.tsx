@@ -36,9 +36,9 @@ export default function App() {
         <main>
           <Hero />
           <About />
-          <Speakers />
+          {/* <Speakers /> */}
+          <SpeakerShowcase />
           <Team />
-          {/* <SpeakerShowcase /> */}
           {/* <Schedule /> */}
           <Venue />
           <Gallery />
