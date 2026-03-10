@@ -7,12 +7,14 @@ const EarlyBirdTicketButton = () => {
       className="relative cursor-pointer bg-[#ed0028] hover:bg-[#c7001f] text-white font-medium rounded-full h-11 px-7 group overflow-hidden shadow-lg transition-all duration-400 hover:shadow-xl"
       asChild
     >
-      <a href="https://tedxadmin.vercel.app/" target="_blank" rel="noopener noreferrer">
+      <a
+        href="https://tedxadmin.vercel.app/"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
         <span className="relative z-10 flex items-center gap-2">
-          Early Bird Live Now — Get Tickets
-          <ArrowUpRight
-            className="w-4 h-4 transition-transform duration-500 group-hover:translate-x-1 group-hover:-translate-y-1"
-          />
+          Book Your Seat
+          <ArrowUpRight className="w-4 h-4 transition-transform duration-500 group-hover:translate-x-1 group-hover:-translate-y-1" />
         </span>
 
         {/* Optional subtle pulse background */}

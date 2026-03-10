@@ -1,5 +1,5 @@
 import { useEffect, useRef } from "react";
-import { Calendar, MapPin, ArrowDown } from "lucide-react";
+import { Calendar, MapPin, ArrowDown, ArrowRight } from "lucide-react";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import ButtonWithIconDemo from "./ui/ButtonWithIcon";
@@ -294,12 +294,34 @@ export function Hero() {
           style={{ opacity: 0 }}
         />
 
-        <p
-          ref={taglineRef}
-          className="text-sm sm:text-base tracking-[0.2em] uppercase text-white/40 mb-8 sm:mb-10"
-        >
-          {/* Ideas Worth Spreading */}
-        </p>
+        {/* <p ref={taglineRef} className="mb-7 sm:mb-10">
+          <div className="hidden sm:mb-8 sm:flex sm:justify-center">
+            <div className="relative rounded-full px-3 py-1 text-sm/6 text-gray-400 ring-1 ring-white/10 hover:ring-white/20">
+              Phase 1 ticket registration open{" "}
+              <a
+                href="https://tedxadmin.vercel.app/"
+                className="font-semibold text-red-400"
+              >
+                <span aria-hidden="true" className="absolute inset-0"></span>
+                Get tickets <span aria-hidden="true">&rarr;</span>
+              </a>
+            </div>
+          </div>
+        </p> */}
+        <div ref={taglineRef} className="mb-7 sm:mb-10 flex justify-center">
+          <a
+            href="https://tedxadmin.vercel.app/"
+            className="relative inline-flex items-center gap-2 rounded-full px-3 py-1 text-xs sm:text-sm text-gray-300 ring-1 ring-white/10 hover:ring-white/20 hover:bg-white/5 transition"
+          >
+            <span>Phase 1 tickets open</span>
+            <span className="opacity-70">•</span>
+
+            <span className="font-semibold text-red-400 flex items-center gap-1">
+              Get tickets
+              <ArrowRight className="w-3 h-3" />{" "}
+            </span>
+          </a>
+        </div>
 
         <h1
           ref={headlineRef}
