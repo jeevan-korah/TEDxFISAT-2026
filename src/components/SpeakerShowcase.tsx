@@ -459,6 +459,34 @@ const speakers: Speaker[] = [
       { text: "." },
     ],
   },
+  {
+    name: "Ameen Al",
+    role: "Actor & Digital Content Creator",
+    tagline: "Stories That Connect With Millions",
+    image: "./speakers/ameen.png",
+    content: [
+      { text: "An actor and creator followed by over " },
+      { text: "1.8 million people", highlight: true },
+      { text: " across social media." },
+      { text: " Through storytelling and relatable content, he explores how " },
+      { text: "films reflect and shape society", highlight: true },
+      { text: "." },
+    ],
+  },
+  {
+    name: "Sabareesh Narayanan",
+    role: "Stand-up Comedian",
+    tagline: "Malayali Stories, Unfiltered Laughter",
+    image: "./speakers/sabreesh.png",
+    content: [
+      { text: "Popularly known as " },
+      { text: "Standup Sabari", highlight: true },
+      { text: ", a pioneer of Kerala’s stand-up comedy scene." },
+      { text: " Creator of the Malayalam special " },
+      { text: "Truly Malayali", highlight: true },
+      { text: " with 100+ performances across India and the UAE." },
+    ],
+  },
 ];
 export const SpeakerShowcase: React.FC = () => {
   const sectionRef = useRef<HTMLDivElement>(null);
