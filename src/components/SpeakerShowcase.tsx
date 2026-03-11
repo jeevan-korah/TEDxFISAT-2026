@@ -487,6 +487,41 @@ const speakers: Speaker[] = [
       { text: " with 100+ performances across India and the UAE." },
     ],
   },
+  {
+    name: "Balram Menon",
+    role: "Industrialist & Travel Storyteller",
+    tagline: "Discovering the World Through Journey",
+    image: "./speakers/balram.png",
+    content: [
+      { text: "A Kerala-based industrialist who has explored " },
+      { text: "54+ countries across the world", highlight: true },
+      { text: ", from South America to Europe." },
+      {
+        text: " Through authentic storytelling featured on Safari Channel, he shares how ",
+      },
+      {
+        text: "travel reshapes perspectives and life choices",
+        highlight: true,
+      },
+      { text: "." },
+    ],
+  },
+  {
+    name: "Lenaa Kumar",
+    role: "Actor, Author & Psychologist",
+    tagline: "Stories That Inspire Self-Discovery",
+    image: "./speakers/lena.png",
+    content: [
+      { text: "An acclaimed actor with " },
+      { text: "200+ films across five languages", highlight: true },
+      { text: " in a career spanning nearly three decades." },
+      {
+        text: " Award winner at Filmfare, Kerala State Awards, SIIMA and more, and author of ",
+      },
+      { text: "The Autobiography of God", highlight: true },
+      { text: ", advocating mental health and self-awareness." },
+    ],
+  },
 ];
 export const SpeakerShowcase: React.FC = () => {
   const sectionRef = useRef<HTMLDivElement>(null);
