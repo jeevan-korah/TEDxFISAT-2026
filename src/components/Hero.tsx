@@ -313,7 +313,7 @@ export function Hero() {
             href="https://tedxadmin.vercel.app/"
             className="relative inline-flex items-center gap-2 rounded-full px-3 py-1 text-xs sm:text-sm text-gray-300 ring-1 ring-white/10 hover:ring-white/20 hover:bg-white/5 transition"
           >
-            <span>Phase 1 tickets open</span>
+            <span>Phase 2 tickets open</span>
             <span className="opacity-70">•</span>
 
             <span className="font-semibold text-red-400 flex items-center gap-1">
