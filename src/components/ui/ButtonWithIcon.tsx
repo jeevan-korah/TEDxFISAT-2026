@@ -1,5 +1,5 @@
 import { Button } from "../ui/button";
-import { ArrowUpRight } from "lucide-react";
+import { ArrowUpRight, X } from "lucide-react";
 
 const EarlyBirdTicketButton = () => {
   return (
@@ -13,8 +13,8 @@ const EarlyBirdTicketButton = () => {
         rel="noopener noreferrer"
       >
         <span className="relative z-10 flex items-center gap-2">
-          Book Your Seat
-          <ArrowUpRight className="w-4 h-4 transition-transform duration-500 group-hover:translate-x-1 group-hover:-translate-y-1" />
+          Tickets sold out
+          <X className="w-4 h-4 transition-transform duration-500  " />
         </span>
 
         {/* Optional subtle pulse background */}

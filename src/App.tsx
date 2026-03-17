@@ -13,7 +13,7 @@ import { Footer } from "./components/Footer";
 import { SpeakerShowcase } from "./components/SpeakerShowcase";
 import CTA from "./components/ui/shadcnblocks/cta";
 import Team from "./components/ui/shadcnblocks/team";
-import LogoCloudDemo from "./components/ui/shadcnblocks/logo-cloud";
+import { SponsorsSection } from "./components/ui/shadcnblocks/SponsorsSection";
 
 export default function App() {
   const [isLoading, setIsLoading] = useState(true);
@@ -40,11 +40,11 @@ export default function App() {
           {/* <Speakers /> */}
           <SpeakerShowcase />
           <Team />
-          {/* <Schedule /> */}
+          <Schedule />
           <Venue />
           <Gallery />
           <CTA />
-          <LogoCloudDemo />
+          <SponsorsSection />
           {/* <Register /> */}
         </main>
         <Footer />

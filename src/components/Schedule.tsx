@@ -1,18 +1,141 @@
-import { motion } from 'motion/react';
-import { Coffee, Mic, Users } from 'lucide-react';
+import { motion } from "motion/react";
+import { Coffee, Mic, Users } from "lucide-react";
 
 const schedule = [
-  { time: '09:00', title: 'Registration & Welcome Coffee', desc: 'Check-in and networking', icon: Coffee, type: 'break' as const },
-  { time: '10:00', title: 'Opening Ceremony', desc: 'Welcome address', icon: Mic, type: 'talk' as const },
-  { time: '10:30', title: 'Session 1 — Technology & Innovation', desc: 'Dr. Priya Menon  ·  Arjun Krishnan', icon: Mic, type: 'talk' as const },
-  { time: '12:00', title: 'Lunch Break', desc: 'Complimentary lunch & networking', icon: Coffee, type: 'break' as const },
-  { time: '13:30', title: 'Session 2 — Art & Culture', desc: 'Maya Sharma  ·  Creative Expression Panel', icon: Mic, type: 'talk' as const },
-  { time: '15:00', title: 'Refreshment Break', desc: 'Coffee and snacks', icon: Coffee, type: 'break' as const },
-  { time: '15:30', title: 'Session 3 — Sustainability & Future', desc: 'Raj Patel  ·  Environmental Innovation', icon: Mic, type: 'talk' as const },
-  { time: '17:00', title: 'Networking Session', desc: 'Connect with speakers & attendees', icon: Users, type: 'break' as const },
-  { time: '18:00', title: 'Closing Remarks', desc: 'Event wrap-up', icon: Mic, type: 'talk' as const },
+  {
+    time: "09:30",
+    title: "Inauguration Ceremony",
+    desc: "Official opening of TEDxFISAT",
+    icon: Mic,
+    type: "talk" as const,
+  },
+  {
+    time: "10:15",
+    title: "Talk by Sohan Roy",
+    desc: "Featured speaker session",
+    icon: Mic,
+    type: "talk" as const,
+  },
+  {
+    time: "10:35",
+    title: "Talk by Sabareesh",
+    desc: "Featured speaker session",
+    icon: Mic,
+    type: "talk" as const,
+  },
+  {
+    time: "11:00",
+    title: "Short Break",
+    desc: "Refreshments & networking",
+    icon: Coffee,
+    type: "break" as const,
+  },
+  {
+    time: "11:10",
+    title: "Talk by Lena",
+    desc: "Featured speaker session",
+    icon: Mic,
+    type: "talk" as const,
+  },
+  {
+    time: "11:30",
+    title: "Performance by Sabareesh",
+    desc: "Live artistic performance",
+    icon: Users,
+    type: "talk" as const,
+  },
+  {
+    time: "11:50",
+    title: "Talk by Abhijith Anilkumar",
+    desc: "Featured speaker session",
+    icon: Mic,
+    type: "talk" as const,
+  },
+  {
+    time: "12:10",
+    title: "Talk by Nipun",
+    desc: "Featured speaker session",
+    icon: Mic,
+    type: "talk" as const,
+  },
+  {
+    time: "12:30",
+    title: "Lunch Break",
+    desc: "Complimentary lunch & networking",
+    icon: Coffee,
+    type: "break" as const,
+  },
+  {
+    time: "13:35",
+    title: "Networking Bingo",
+    desc: "Fun interactive networking activity",
+    icon: Users,
+    type: "break" as const,
+  },
+  {
+    time: "13:50",
+    title: "Talk by Navaneeth Lawyer Bro",
+    desc: "Featured speaker session",
+    icon: Mic,
+    type: "talk" as const,
+  },
+  {
+    time: "14:20",
+    title: "Talk by Ameen Al",
+    desc: "Featured speaker session",
+    icon: Mic,
+    type: "talk" as const,
+  },
+  {
+    time: "14:40",
+    title: "Afternoon Break",
+    desc: "Refreshments & short rest",
+    icon: Coffee,
+    type: "break" as const,
+  },
+  {
+    time: "14:55",
+    title: "Performance by Akhil Sreenivasan",
+    desc: "Live artistic performance",
+    icon: Users,
+    type: "talk" as const,
+  },
+  {
+    time: "15:20",
+    title: "Talk by Balme",
+    desc: "Featured speaker session",
+    icon: Mic,
+    type: "talk" as const,
+  },
+  {
+    time: "15:40",
+    title: "Games & Activities",
+    desc: "Engaging interactive games for attendees",
+    icon: Users,
+    type: "break" as const,
+  },
+  {
+    time: "16:00",
+    title: "Mentalist Performance",
+    desc: "Live mentalism & mind reading show",
+    icon: Users,
+    type: "talk" as const,
+  },
+  {
+    time: "16:30",
+    title: "Interactive Session",
+    desc: "Open floor audience interaction & Q&A",
+    icon: Users,
+    type: "break" as const,
+  },
+  {
+    time: "17:00",
+    title: "Live Band Performance by FMC",
+    desc: "Closing musical performance",
+    icon: Mic,
+    type: "talk" as const,
+  },
 ];
-
 export function Schedule() {
   return (
     <section id="schedule" className="py-24 sm:py-32 bg-black text-white">
@@ -49,7 +172,7 @@ export function Schedule() {
               <div className="flex flex-col items-center pt-1">
                 <div
                   className={`w-2.5 h-2.5 rounded-full shrink-0 ${
-                    item.type === 'talk' ? 'bg-[#FF2B06]' : 'bg-white/20'
+                    item.type === "talk" ? "bg-[#FF2B06]" : "bg-white/20"
                   }`}
                 />
                 {i < schedule.length - 1 && (
@@ -58,14 +181,16 @@ export function Schedule() {
               </div>
 
               {/* Content */}
-              <div className={`flex-1 pb-8 sm:pb-10 ${i === schedule.length - 1 ? 'pb-0' : ''}`}>
+              <div
+                className={`flex-1 pb-8 sm:pb-10 ${i === schedule.length - 1 ? "pb-0" : ""}`}
+              >
                 <div className="flex items-baseline gap-3 mb-1">
                   <span className="text-xs sm:text-sm font-mono text-white/30 tabular-nums w-12 shrink-0">
                     {item.time}
                   </span>
                   <h3
                     className={`text-sm sm:text-base font-medium ${
-                      item.type === 'talk' ? 'text-white' : 'text-white/50'
+                      item.type === "talk" ? "text-white" : "text-white/50"
                     }`}
                   >
                     {item.title}

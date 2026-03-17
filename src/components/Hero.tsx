@@ -309,18 +309,18 @@ export function Hero() {
           </div>
         </p> */}
         <div ref={taglineRef} className="mb-7 sm:mb-10 flex justify-center">
-          <a
+          {/* <a
             href="https://tedxadmin.vercel.app/"
             className="relative inline-flex items-center gap-2 rounded-full px-3 py-1 text-xs sm:text-sm text-gray-300 ring-1 ring-white/10 hover:ring-white/20 hover:bg-white/5 transition"
           >
-            <span>Phase 2 tickets open</span>
+            <span>Ticket sold out</span>
             <span className="opacity-70">•</span>
 
             <span className="font-semibold text-red-400 flex items-center gap-1">
               Get tickets
               <ArrowRight className="w-3 h-3" />{" "}
             </span>
-          </a>
+          </a> */}
         </div>
 
         <h1
