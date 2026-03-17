@@ -1,10 +1,5 @@
 {
   "python-envs.defaultEnvManager": "ms-python.python:conda",
   "python-envs.defaultPackageManager": "ms-python.python:conda",
-  "python-envs.pythonProjects": [],
-  "workbench.colorCustomizations": {
-    "activityBar.background": "#362453",
-    "titleBar.activeBackground": "#4B3374",
-    "titleBar.activeForeground": "#FCFBFD"
-  }
+  "python-envs.pythonProjects": []
 }
