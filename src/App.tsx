@@ -36,15 +36,15 @@ export default function App() {
 
         <main>
           <Hero />
-          <LogoCloudDemo />
           <About />
-          <Speakers />
+          {/* <Speakers /> */}
           <SpeakerShowcase />
           <Team />
           {/* <Schedule /> */}
           <Venue />
           <Gallery />
           <CTA />
+          <LogoCloudDemo />
           {/* <Register /> */}
         </main>
         <Footer />
