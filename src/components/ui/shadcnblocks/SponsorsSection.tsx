@@ -9,7 +9,7 @@ type Sponsor = {
 
 const sponsors: Sponsor[] = [
   { image: "/sponlogo/sponlogo.png", name: "TITLE SPONSOR" },
-  { image: "/sponlogo/sponlogo2.png", name: "GIFTING SPONSOR" },
+  // { image: "/sponlogo/sponlogo2.png", name: "GIFTING SPONSOR" },
   // Add more real sponsors here
   // { image: "/sponlogo/sponlogo3.png", name: "Brand 3" },
 ];
@@ -33,11 +33,11 @@ export function SponsorsSection() {
         </div>
         {/* Sponsor Cards Grid */}
         <div className="flex justify-center">
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-8 sm:gap-12 w-full md:w-fit">
+          <div className="grid grid-cols-1 md:grid-cols-1 gap-8 sm:gap-12 w-full md:w-fit">
             {sponsors.map((sponsor) => (
               <div
                 key={sponsor.name}
-                className="group relative bg-gradient-to-br from-white/5 to-white/[0.02] border border-white/10 rounded-2xl p-8 sm:p-10 md:p-12 flex flex-col items-center justify-center min-h-64 sm:min-h-72 transition-all duration-500 hover:border-[#FF2B06]/50 hover:bg-gradient-to-br hover:from-white/10 hover:to-white/[0.05] hover:shadow-lg hover:shadow-[#FF2B06]/10"
+                className="group relative bg-gradient-to-br from-white/5 to-white/[0.02] border border-white/10 rounded-2xl p-8 sm:p-10 md:p-16 flex flex-col items-center justify-center min-h-64 sm:min-h-72 transition-all duration-500 hover:border-[#FF2B06]/50 hover:bg-gradient-to-br hover:from-white/10 hover:to-white/[0.05] hover:shadow-lg hover:shadow-[#FF2B06]/10"
               >
                 {/* Accent line on top */}
                 <div className="absolute top-0 left-1/2 -translate-x-1/2 w-12 h-1 bg-gradient-to-r from-transparent via-[#FF2B06] to-transparent rounded-full group-hover:w-20 transition-all duration-500" />
