@@ -25,7 +25,7 @@ const teamData: team = [
       "Fitness innovator and founder of DayZero Wellness. Philosophy: 'I train your MIND, your BODY follows'—inspiring holistic wellness transformations globally.",
   },
   {
-    name: "Dr Anju Suraj",
+    name: "Dr Anu Suraj",
     role: "Trauma-Informed Psychologist",
     image: "/speakerprev/speaker2.webp",
     description:
