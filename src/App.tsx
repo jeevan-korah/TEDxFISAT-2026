@@ -43,8 +43,8 @@ export default function App() {
           <Schedule />
           <Venue />
           <Gallery />
-          <CTA />
           <SponsorsSection />
+          <CTA />
           {/* <Register /> */}
         </main>
         <Footer />
